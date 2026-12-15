@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Kaplansky's Stone-Weierstrass problem for nuclear subalgebras of the tensor product of aleph-1 copies of the 2x2 matrices},pdfauthor={Fırat Mıhcı},pdfsubject={Operator algebras}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Qi}{\mathbb Q(i)}
+\newcommand{\BH}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\be}{\mathbf e}
+\newcommand{\Ev}{\mathrm{Ev}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Av}{\mathsf{Av}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{inputthm}[theorem]{Input}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\title{\vspace{-1.4cm}\bfseries Kaplansky's Stone--Weierstrass problem for nuclear\\subalgebras of the tensor product of $\aleph_1$ copies\\of the $2\times2$ matrices}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\small Independent Researcher}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A=\bigotimes_{\xi<\omega_1}M_2$ be the C$^*$-tensor product of $\aleph_1$ copies of the $2\times2$ matrices. We give a proof, checked so far only by AI systems, that every nuclear C$^*$-subalgebra of $A$ that separates the pure states of $A$ and zero is equal to $A$. This is a special case of Kaplansky's 1951 question (problem 463 in the 5 December 2026 edition of the ProofAtlas list), for a nonseparable algebra $A$ and a possibly nonseparable subalgebra $B$. It does not settle the general question. Two ingredients of the proof may be of independent interest. The first is a norming lemma: if a state is an integral of a continuous family of states such that every compact set of positive measure contains a pure member, then the states of its GNS von Neumann algebra that restrict to pure states norm the selfadjoint part of that von Neumann algebra. Together with nuclearity and pure-state separation, it shows that one fixed completely positive approximation net of $B$ converges ultraweakly to the identity in every such representation, and product states over countable tensor blocks are of this kind. The second is a reflection argument along a continuous chain of countable elementary submodels, which lifts a collision of factor states on a separable head to two block-product states that agree on $B$. The argument is closed internally: by elementarity the head subalgebra is separable and nuclear, and the norming lemma also reproves the separable nuclear case, which yields two distinct pure states of the head that agree on it whenever it is proper. Besides standard facts, the main proof uses only the theorems of Choi--Effros and Kirchberg, Arveson, and Bishop--de Leeuw (Choquet's theorem in the metrizable case). The theorems of Longo and Popa and of Bunce give alternative endings. No human expert has checked the proof, and it has not been refereed by a human.
+\par\smallskip\noindent\textit{AI disclosure.} F{\i}rat M{\i}hc{\i} directed the project. OpenAI ChatGPT (GPT-6.2, thinking mode) developed the proof in a sequence of research rounds. Anthropic Claude audited each round, posed the questions that located the gaps, and drafted the manuscript. Two independent AI referees, an Anthropic Claude referee agent and OpenAI GPT-6.3 Astra in Codex, then read the manuscript; neither found a fatal error or a serious gap, and their findings have been applied in this version.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+For a C$^*$-algebra $\cA$ let $S(\cA)$ be its state space and $P(\cA)$ its set of pure states, with the weak$^*$ topology. A C$^*$-subalgebra $B\subseteq\cA$ \emph{separates} a set $\Sigma$ of functionals if for distinct $\varphi,\psi\in\Sigma$ there is $b\in B$ with $\varphi(b)\neq\psi(b)$.
+
+\begin{question}[Kaplansky \cite{kap}]\label{q:main}
+If a C$^*$-subalgebra $B\subseteq\cA$ separates $P(\cA)\cup\{0\}$, must $B=\cA$?
+\end{question}
+
+For commutative $\cA$ the answer is yes by the classical Stone--Weierstrass theorem. To our knowledge the question is open in general; it is problem 463 in the 5 December 2026 edition of the ProofAtlas list \cite{pa} (the rank changes between editions). Known positive cases include the following. The case of postliminal (type I) $\cA$ goes back to Kaplansky \cite{kap} and Glimm \cite{glimm}; see also \cite[p.~355]{elliott}. Glimm \cite{glimm} treated $1_\cA\in B$ with $B$ separating the weak$^*$ closure of $P(\cA)$. Sakai \cite[Theorem~1]{sakai} proved a rigidity theorem for separable $\cA$ and $1_\cA\in B$; in a modern formulation (see \cite{zhang}) it gives $B=\cA$ when there is a completely positive map $\cA\to B^{**}$ restricting to the identity on $B$, and by later results on injectivity of the bidual this covers nuclear $B$. Bunce \cite[Theorem~3]{bunce} treated $1_\cA\in B$ together with a sequence of norm-one linear maps $\cA\to B$ converging weakly to the identity on $B$, and deduced the case of separable nuclear $B$ \cite[Corollary~4]{bunce}. For separable $\cA$, the version in which $B$ separates the factor states of $\cA$ was solved by Longo \cite{longo} and Popa \cite{popa}. T.~Zhang's unrefereed preprint \cite{zhang} answers Question~\ref{q:main} when $B$ or the quotient Banach space $\cA/B$ is separable. Two older claims of more general results were withdrawn by their authors: Ansari \cite{ansari} and Teleman \cite{teleman} (the latter on the factorial version for nonseparable algebras). An earlier preprint of the present author \cite{mihci} collects partial results on the nonseparable case.
+
+Let $A=\bigotimes_{\xi<\omega_1}M_2$ be the infinite C$^*$-tensor product of $\aleph_1$ copies of $M_2$ (Section~\ref{sec:prelim}). It is a simple, unital, nonseparable C$^*$-algebra. The earlier preprint \cite{mihci} characterizes $B=\cA$ by a countable-subcover condition \cite[Theorem~4.1]{mihci} and derives from it a Lindel\"of sufficient condition \cite[Corollary~4.2]{mihci}; \cite[Proposition~8.1]{mihci} shows that the Lindel\"of hypothesis of that corollary fails for $A$ (it does not refute the countable-subcover criterion itself), and \cite[Section~8, open question~3]{mihci} asks whether $A$ has a proper separating C$^*$-subalgebra. The main result of this paper answers that question for nuclear subalgebras; we give a proof, checked so far only by AI systems.
+
+\begin{theorem}\label{thm:main}
+Let $A=\bigotimes_{\xi<\omega_1}M_2$, and let $B\subseteq A$ be a nuclear C$^*$-subalgebra with $1_A\in B$ that separates $P(A)$. Then $B=A$. The assumption $1_A\in B$ can be replaced by separation of $P(A)\cup\{0\}$ (Corollary~\ref{cor:nonunital}).
+\end{theorem}
+
+If Zhang's unrefereed result \cite{zhang} is correct, a proper separating subalgebra $B\subsetneq A$ would have $B$ and $A/B$ nonseparable. For nuclear $B$ with $1_A\in B$, separability of $B$ is excluded without \cite{zhang}: if $B$ is separable and $a\in A\setminus B$, then $A_0=C^*(B\cup\{a\})$ is separable, pure states of $A_0$ extend to pure states of $A$ (Remark~\ref{rem:pureext}) and distinct ones stay distinct, so $B$ separates $P(A_0)$, and Proposition~\ref{prop:sep} (or Bunce's Corollary~4 \cite{bunce}) gives $B=A_0\ni a$, a contradiction. Our proof does not use \cite{zhang}. Theorem~\ref{thm:main} is a special case. \textbf{It does not settle problem 463}: we say nothing about non-nuclear $B$, nor about $\bigotimes_\kappa M_2$ for $\kappa>\aleph_1$ or other nonseparable algebras.
+
+\paragraph{The two main ingredients.} (i) \emph{A net version of Bunce's argument.} For nuclear $B\subseteq\cA$ one has a net $L_i:\cA\to B$ of finite-rank completely positive contractions, factoring through matrix algebras, with $L_i(b)\to b$ for $b\in B$. For separable $B$ a sequence of such maps suffices, and integrals of pointwise limits can be handled by dominated convergence. For nonseparable $B$ no sequence of finite-rank maps can converge to the identity on $B$ (the closed span of their ranges would be separable), so only a net is available, and dominated convergence fails for nets. We replace it by a map-rigidity argument. Call a state $\lambda$ \emph{outer-full} if it is the barycenter of a continuous family $(\rho_x)_{x\in X}$ of states with a Radon measure for which every compact set of positive measure contains a parameter $x$ with $\rho_x$ pure (Definition~\ref{def:ens}). We show that then the states of $\pi_\lambda(\cA)''$ that restrict to pure states of $\cA$ norm the selfadjoint part of $\pi_\lambda(\cA)''$ (Theorem~\ref{thm:pen}, PEN), even though these states are typically not normal. Every point-ultraweak cluster map $\Phi$ of $\pi_\lambda\circ L_i$ fixes $\pi_\lambda(B)$; composing with such a state and using the unique extension of pure states gives $\Phi=\pi_\lambda$ (Theorem~\ref{thm:ofr}, OFR). For separable $\cA$ every state is outer-full, and PEN and OFR reprove the separable nuclear case (Proposition~\ref{prop:sep}). We then show that arbitrary products of states over separable tensor blocks are outer-full (Theorem~\ref{thm:bop}, BOP), without assuming that the set of pure parameters has positive inner measure (in general it need not; Remark~\ref{rem:inner}). (ii) \emph{Reflection through a continuous elementary chain.} If $B\neq A$, a countable elementary submodel $M_0$ gives a separable head $D=A_{\delta_0}$ with $C=B\cap D\neq D$. By elementarity $C$ is separable and nuclear (Proposition~\ref{prop:Cnuc}), so Proposition~\ref{prop:sep}, applied to $C\subsetneq D$, gives two distinct pure, hence factorial, states of $D$ that agree on $C$. Along a continuous chain of elementary submodels, the tail of $A$ splits into countable blocks, and a nested finite-avoidance property (Theorem~\ref{thm:nfa}, NFA) lets us move finitely many tail coordinates into the head, one block at a time, so that the factor states of the head see the moved groups as nearly independent (Lemma~\ref{lem:ftc}, FTC). Compactness in a fixed product of block state spaces then yields two block-product states that agree on all of $B$ (Theorem~\ref{thm:bfl}, BFL). By (i) they are equal, so the two pure states of the head are equal, a contradiction. Besides standard facts, this argument uses only the theorems of Choi--Effros and Kirchberg, Arveson, and Bishop--de Leeuw (Choquet's theorem in the metrizable case). The factor-state theorem of Longo and Popa and Bunce's theorem are not needed; they give alternative endings (Remark~\ref{rem:alt}).
+
+\paragraph{Status.} The proof was developed by an AI system, audited round by round by a second AI system, and then read by two independent AI referees, whose findings have been applied (Section~\ref{sec:limits}). We give a proof, checked so far only by AI systems: it has not been checked by a human expert and has not been refereed by a human. We did not find the result in the literature we consulted, and we make no claim of priority. Readers who find an error are asked to report it.
+
+\paragraph{Organization.} Section~\ref{sec:prelim} fixes notation and lists the published results used. Section~\ref{sec:ue} recalls unique extension of pure states. Sections~\ref{sec:pen}--\ref{sec:bop} contain PEN, OFR (with the separable case, Proposition~\ref{prop:sep}) and BOP, which concern general C$^*$-algebras. Section~\ref{sec:ftc} proves FTC. Sections~\ref{sec:cuts} and \ref{sec:bfl} contain the set-theoretic part, and Section~\ref{sec:proof} the proof of Theorem~\ref{thm:main} and the alternative endings. Section~\ref{sec:limits} lists the dependencies and limitations.
+
+\section{Preliminaries and notation}\label{sec:prelim}
+
+\subsection{States and representations} All C$^*$-algebras in this paper are unital unless stated otherwise. For a state $\lambda$ of $\cA$, $(\pi_\lambda,H_\lambda,\xi_\lambda)$ is its GNS representation. A state $\lambda$ is \emph{factorial} if $\pi_\lambda(\cA)''$ is a factor; pure states are factorial, since their GNS representations are irreducible. A \emph{unital pair} $B\subseteq\cA$ is a C$^*$-subalgebra with $1_\cA\in B$. For a unital pair, $B$ separates $P(\cA)\cup\{0\}$ if and only if it separates $P(\cA)$, because no state vanishes at $1$. A von Neumann algebra $Q$ is also a C$^*$-algebra, and $S(Q)$ denotes all its states, normal or not, with the topology $\sigma(Q^*,Q)$. The ultraweak topology on $Q$ is $\sigma(Q,Q_*)$. We use standard facts from \cite{dixmier,pedersen,takesaki}: the GNS construction, vector states of irreducible representations are pure, Krein--Milman, Banach--Alaoglu, Tychonoff, the bicommutant and Kaplansky density theorems, the Hahn--Banach theorem, that every bounded linear functional on a C$^*$-algebra is a linear combination of four states, that a norm closed convex subset of a Banach space is weakly closed, and that a completely positive map $\phi$ on a unital C$^*$-algebra has $\|\phi\|=\|\phi(1)\|$.
+
+\subsection{Infinite tensor products} Let $(\cD_t)_{t\in T}$ be unital C$^*$-algebras. For finite $F\subseteq T$ let $\cD_F=\bigotimes_{t\in F}\cD_t$ (minimal tensor product), and for $F\subseteq G$ embed $\cD_F\to\cD_G$ by $x\mapsto x\otimes1$. The infinite tensor product $\cD=\bigotimes_{t\in T}\cD_t$ is the C$^*$-inductive limit; the $\cD_F$ are unital subalgebras of $\cD$ with norm dense union. Given states $\omega_t\in S(\cD_t)$, the finite product states $\bigotimes_{t\in F}\omega_t$ are compatible with the embeddings, so they define a linear functional of norm at most one on $\bigcup_F\cD_F$ with value $1$ at $1$. It extends to a state $\bigotimes_{t\in T}\omega_t$ of $\cD$, the \emph{product state}, which is the unique state with
+\begin{equation}\label{eq:prodstate}
+\Big(\bigotimes_t\omega_t\Big)\Big(\prod_{t\in F}x_t\Big)=\prod_{t\in F}\omega_t(x_t)\qquad(F\text{ finite},\ x_t\in\cD_t).
+\end{equation}
+
+Throughout, $A=A_{\omega_1}=\bigotimes_{\xi<\omega_1}M_2$. For $S\subseteq\omega_1$, $A_S$ denotes the closure of $\bigcup\{A_F:F\subseteq S\text{ finite}\}$; it is canonically $\bigotimes_{\xi\in S}M_2$, and $A_F\cong M_{2^{|F|}}$ for finite $F$. Every $a\in A$ is a norm limit of elements of finitely supported subalgebras, so $a\in A_S$ for some countable $S$. If $\omega_1=\bigsqcup_{u\in U}I_u$ is a partition, then $A$ is canonically the infinite tensor product $\bigotimes_{u\in U}A_{I_u}$. Indeed, for finite $G\subseteq\omega_1$ let $F=\{u:I_u\cap G\neq\emptyset\}$; then $A_G=\bigotimes_{u\in F}A_{G\cap I_u}$ is a $*$-subalgebra of the minimal tensor product $\bigotimes_{u\in F}A_{I_u}$, and the inclusion is isometric by injectivity of the minimal tensor product. Since the finite-dimensional $*$-algebra $A_G\cong M_{2^{|G|}}$ has a unique C$^*$-norm, the norms of $A$ and of $\bigotimes_{u\in U}A_{I_u}$ agree on the $*$-algebra $\bigcup_GA_G$, which is dense in both; so the identity of $\bigcup_GA_G$ extends to a $*$-isomorphism. In particular product states over such a partition are defined by \eqref{eq:prodstate}. We write $\tau_S$ for the tracial state of $A_S$; it is used only as a convenient filler state.
+
+\paragraph{Matrix units and rational expressions.} For $\xi<\omega_1$ and $p,q\in\{1,2\}$ let $e^{(\xi)}_{pq}\in A_{\{\xi\}}$ be the matrix unit $e_{pq}$ of $M_2$ placed at coordinate $\xi$. A \emph{monomial} is $1$ or a product $\prod_{s=1}^ne^{(\xi_s)}_{p_sq_s}$ with distinct $\xi_s$; it is a matrix unit of $A_{\{\xi_1,\dots,\xi_n\}}\cong M_{2^n}$, so it has norm $1$. A \emph{rational expression} is a finite sum $\sum_r\lambda_rw_r$ with $\lambda_r\in\Qi=\mathbb Q+i\mathbb Q$ and monomials $w_r$; its \emph{coordinates} are the coordinates of its monomials. For every $S\subseteq\omega_1$ the rational expressions with coordinates in $S$ are dense in $A_S$. If $k=(k(1),\dots,k(n))$ and $k'=(k'(1),\dots,k'(n))$ are injective tuples of countable ordinals with ranges $K$ and $K'$, the \emph{coordinate identification} $\iota:A_K\to A_{K'}$ is the unital $*$-isomorphism with $\iota(e^{(k(s))}_{pq})=e^{(k'(s))}_{pq}$.
+
+\subsection{Radon measures}\label{sec:radon} A \emph{Radon probability measure} on a compact Hausdorff space $X$ is a Borel probability measure $m$ that is inner regular by compact sets on all Borel sets; since $m$ is finite and $X$ is compact, taking complements shows that $m$ is also outer regular by open sets. These are exactly the measures given by the Riesz--Markov theorem. On a compact metrizable space every Borel probability measure is Radon. The \emph{support} $\supp m$ is the complement of the union $V$ of all $m$-null open sets. Every compact subset of $V$ is covered by finitely many null open sets, so $m(V)=0$ by inner regularity. Hence $\supp m$ is closed, $m(\supp m)=1$, and every open set meeting $\supp m$ has positive measure. The same applies to finite Radon measures, for example to $m(\,\cdot\cap K)$ for compact $K$.
+
+\subsection{Elementary submodels} We use countable elementary submodels $M\prec H(\Theta)$, where $\Theta$ is a regular cardinal and $H(\Theta)$ is the set of sets of hereditary cardinality less than $\Theta$; see \cite{farah}. By ``$A$'' we mean, in this context, the structure $(A,+,\cdot,{}^*,\|\cdot\|)$, that is, the underlying set together with its operations and norm, coded as a tuple of sets; the chosen tensor presentation of $A$ (the matrix units $e^{(\xi)}_{pq}$ of Section~\ref{sec:cuts}) is a separate named parameter. Let $\operatorname{trcl}(A)$ be the transitive closure of this tuple, and fix a regular cardinal $\Theta>2^{2^{|\operatorname{trcl}(A)|}}$ (for instance the successor cardinal of $2^{2^{|\operatorname{trcl}(A)|}}$). Then $H(\Theta)$ contains $A$, the given subalgebra $B$, all maps from $A$ or $B$ into the matrix algebras $M_k$ ($k\in\N$) and from $M_k$ into $A$, all matrix algebras $M_n(A)$ with their norms, all finite and countable sequences of elements of these sets, and all sets of countable ordinals. The statements we reflect below concern elements and norms of $A$, distances to $B$, completely positive contractions between $B$ and $M_k$, sequences of rational expressions, and finite sets or finite lists of countable ordinals. Every quantifier in them ranges over objects of one of these kinds, and $H(\Theta)$ is transitive and contains all such objects, so each of these statements holds in $H(\Theta)$ if and only if it holds. For example, positivity of $x\in M_n(B)$ is the existence of $z\in M_n(B)$ with $x=z^*z$, and both $x$ and every such $z$ lie in $H(\Theta)$; so complete positivity, which quantifies over all $n$ and all positive elements of $M_n(B)$, has the same meaning in $H(\Theta)$. The standard facts we use are collected in Lemma~\ref{lem:em}.
+
+\subsection{Published results used}
+\begin{inputthm}[Choi--Effros \cite{ce}, Kirchberg \cite{kirchberg}]\label{in:ce}
+A C$^*$-algebra $B$ is nuclear if and only if it has the completely positive approximation property: for every finite $F\subseteq B$ and $\varepsilon>0$ there are $k\in\N$ and completely positive contractions $\phi:B\to M_k$, $\psi:M_k\to B$ with $\|\psi\phi(b)-b\|<\varepsilon$ for $b\in F$.
+\end{inputthm}
+The characterization holds without any separability assumption. It is usually stated with a finite-dimensional C$^*$-algebra $E=\bigoplus_{s}M_{k_s}$ in place of $M_k$; the form above follows by embedding $E$ as block diagonal matrices in $M_k$, $k=\sum_sk_s$, and composing $\psi$ with the compression $M_k\to E$ onto the diagonal blocks, which is a completely positive contraction.
+
+\begin{inputthm}[Arveson {\cite[Theorem~1.2.3]{arveson}}]\label{in:arv}
+Let $\cS$ be an operator system in a unital C$^*$-algebra $\cA$ (a closed selfadjoint subspace containing $1$) and $\phi:\cS\to\BH(H)$ completely positive. Then $\phi$ extends to a completely positive map $\tilde\phi:\cA\to\BH(H)$, and $\|\tilde\phi\|=\|\tilde\phi(1)\|=\|\phi(1)\|=\|\phi\|$.
+\end{inputthm}
+
+\begin{inputthm}[Choquet's theorem, metrizable case; see \cite{phelps} and Bishop--de Leeuw {\cite[Theorem~4.2]{bdl}}]\label{in:bdl}
+Let $\cD$ be a separable unital C$^*$-algebra and $\lambda\in S(\cD)$. Then $P(\cD)$ is a $G_\delta$ subset of the compact metrizable convex set $S(\cD)$, and there is a Borel probability measure $\mu$ on $S(\cD)$ with $\mu(P(\cD))=1$ and $\lambda(a)=\int_{S(\cD)}\theta(a)\,d\mu(\theta)$ for $a\in\cD$.
+\end{inputthm}
+In the metrizable case this is Choquet's theorem; Bishop and de Leeuw \cite[Theorem~4.2]{bdl} prove it in a form that gives a representing Baire measure concentrated on the extreme points, and on a compact metrizable space the Baire and Borel sets coincide. The barycenter formula holds because $\theta\mapsto\operatorname{Re}\theta(a)$ and $\theta\mapsto\operatorname{Im}\theta(a)$ are continuous affine functions on $S(\cD)$, and $P(\cD)$ is the set of extreme points of $S(\cD)$.
+
+The following two results are \emph{not used in the main proof}. They appear only in the alternative endings of Remark~\ref{rem:alt}.
+
+\begin{inputthm}[Longo \cite{longo}, Popa \cite{popa}]\label{in:lp}
+Let $D$ be a separable unital C$^*$-algebra and $C\subseteq D$ a C$^*$-subalgebra with $1_D\in C$. If $C$ separates the factorial states of $D$, then $C=D$.
+\end{inputthm}
+Separation from $0$ is automatic here because $1_D\in C$. Only the case with $D$ (hence $C$) separable is needed. We use Input~\ref{in:lp} in the separable form recorded in the literature \cite{mihci,zhang}; we have not read the original articles in full (Section~\ref{sec:limits}).
+
+\begin{inputthm}[Bunce {\cite[Corollary~4]{bunce}}]\label{in:bunce}
+Let $C\subseteq D$ be a unital pair with $C$ separable and nuclear. If $C$ separates $P(D)$, then $C=D$.
+\end{inputthm}
+In our application $D$ is separable as well, so we need Input~\ref{in:bunce} only in that case.
+
+We also mention Powers \cite{powers}, who characterized the factor states of UHF algebras by clustering conditions. Lemma~\ref{lem:ftc} below is the direction ``factorial implies clustering''; we give a direct proof, valid for any index set, and do not rely on the exact form of Powers' theorem.
+
+\section{Unique extension of pure restrictions}\label{sec:ue}
+\begin{proposition}\label{prop:ue}
+Let $B\subseteq\cA$ be a unital pair such that $B$ separates $P(\cA)$, and let $\rho\in P(\cA)$. Then
+\begin{enumerate}
+\item $\pi_\rho|_B$ is irreducible and $\rho|_B\in P(B)$;
+\item $\rho$ is the only state of $\cA$ whose restriction to $B$ is $\rho|_B$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Write $\pi=\pi_\rho$ and $H=H_\rho$. Suppose $\pi(B)'$ contains a projection $p\neq0,1$. Take unit vectors $\eta_1\in pH$, $\eta_2\in(1-p)H$ and put $u_\pm=(\eta_1\pm\eta_2)/\sqrt2$. For $b\in B$, $\langle\pi(b)\eta_1,\eta_2\rangle=\langle(1-p)\pi(b)p\eta_1,\eta_2\rangle=\langle\pi(b)(1-p)p\eta_1,\eta_2\rangle=0$, and likewise $\langle\pi(b)\eta_2,\eta_1\rangle=0$. Hence $\langle\pi(b)u_+,u_+\rangle=\langle\pi(b)u_-,u_-\rangle$ for $b\in B$. The vector states $\omega_{u_\pm}\circ\pi$ are pure states of $\cA$, since $\pi$ is irreducible, and they agree on $B$, so they coincide. As $\pi(\cA)$ is weak operator dense in $\BH(H)$ and vector functionals are weak operator continuous, $\omega_{u_+}=\omega_{u_-}$ on $\BH(H)$. Evaluating at the projection onto $\C u_+$ gives $1=|\langle u_-,u_+\rangle|^2=0$, a contradiction. So $\pi|_B$ is irreducible. The closure of $\pi(B)\xi_\rho$ is a nonzero $\pi(B)$-invariant subspace, hence equals $H$; so the GNS representation of $\rho|_B$ is $\pi|_B$, which is irreducible, and $\rho|_B$ is pure.
+
+(2) Let $F=\{\sigma\in S(\cA):\sigma|_B=\rho|_B\}$, a nonempty weak$^*$ compact convex set. If $\sigma=t\sigma_1+(1-t)\sigma_2\in F$ with $\sigma_1,\sigma_2\in S(\cA)$ and $0<t<1$, then $\rho|_B=t\sigma_1|_B+(1-t)\sigma_2|_B$, and purity of $\rho|_B$ gives $\sigma_1,\sigma_2\in F$. So $F$ is a face of $S(\cA)$ and its extreme points are pure states of $\cA$. Each of them agrees with $\rho$ on $B$, so equals $\rho$ by separation. By the Krein--Milman theorem $F=\{\rho\}$.
+\end{proof}
+
+\begin{remark}[pure extensions]\label{rem:pureext}
+Let $B\subseteq\cA$ be a unital pair and $\omega$ a state of $B$. By the Hahn--Banach theorem $\omega$ has a linear extension $\tilde\omega$ to $\cA$ with $\|\tilde\omega\|=1$; since $\tilde\omega(1)=\omega(1)=1=\|\tilde\omega\|$, $\tilde\omega$ is a state. So $F_\omega=\{\sigma\in S(\cA):\sigma|_B=\omega\}$ is a nonempty weak$^*$ compact convex set. If $\omega$ is pure, the face argument in (2), which uses only purity of the restriction, shows that $F_\omega$ is a face of $S(\cA)$; by the Krein--Milman theorem it has an extreme point, which is a pure state of $\cA$. Thus for a unital pair every pure state of $B$ has a pure extension to $\cA$. No separation hypothesis is used here.
+\end{remark}
+
+\section{Outer-full ensembles and pure-extension norming}\label{sec:pen}
+\begin{definition}\label{def:ens}
+Let $\cA$ be a unital C$^*$-algebra and $\lambda\in S(\cA)$. An \emph{ensemble} for $\lambda$ is a triple $(X,m,x\mapsto\rho_x)$ consisting of a compact Hausdorff space $X$, a Radon probability measure $m$ on $X$ and a weak$^*$ continuous map $X\to S(\cA)$, $x\mapsto\rho_x$, such that
+\[
+\lambda(a)=\int_X\rho_x(a)\,dm(x)\qquad(a\in\cA).
+\]
+The ensemble is \emph{outer-full} if every compact $K\subseteq X$ with $m(K)>0$ contains a point $x$ with $\rho_x\in P(\cA)$. A state is \emph{outer-full} if it has an outer-full ensemble.
+\end{definition}
+
+The integrand is continuous, so the integral is defined. With $X_{\mathrm{pure}}=\{x:\rho_x\in P(\cA)\}$, outer-fullness says exactly that $X_{\mathrm{pure}}$ has outer measure one: if $X_{\mathrm{pure}}\subseteq E$ with $E$ Borel and $m(E)<1$, inner regularity gives a compact $K\subseteq X\setminus E$ of positive measure missing $X_{\mathrm{pure}}$; conversely a compact $K$ of positive measure missing $X_{\mathrm{pure}}$ gives $X_{\mathrm{pure}}\subseteq X\setminus K$. We do not assume that $X_{\mathrm{pure}}$ is measurable or that it contains a compact set of positive measure (see Remark~\ref{rem:inner}).
+
+\begin{theorem}[PEN, pure-extension norming]\label{thm:pen}
+Let $\lambda\in S(\cA)$ be outer-full, $(\pi,H,\xi)=(\pi_\lambda,H_\lambda,\xi_\lambda)$ and $Q=\pi(\cA)''$. Put
+\[
+\cP_\lambda=\{\chi\in S(Q):\chi\circ\pi\in P(\cA)\}.
+\]
+Then for every $y=y^*\in Q$,
+\[
+\|y\|=\sup_{\chi\in\cP_\lambda}|\chi(y)|.
+\]
+\end{theorem}
+\begin{proof}
+Fix an outer-full ensemble $(X,m,x\mapsto\rho_x)$ for $\lambda$.
+
+\emph{Step 1: localized functionals.} For a Borel set $E\subseteq X$ put $\lambda_E(a)=\int_E\rho_x(a)\,dm(x)$. Then $\lambda_E$ is a positive functional with $\lambda_E(1)=m(E)$ and $\lambda-\lambda_E=\lambda_{X\setminus E}\ge0$. We claim that there is a unique $T_E\in\pi(\cA)'$ with $0\le T_E\le1$ and
+\begin{equation}\label{eq:TE}
+\lambda_E(a)=\langle\pi(a)T_E\xi,\xi\rangle\qquad(a\in\cA).
+\end{equation}
+For $a,b\in\cA$, the Cauchy--Schwarz inequality for $\lambda_E$ and $\lambda_E\le\lambda$ give $|\lambda_E(b^*a)|^2\le\lambda_E(a^*a)\lambda_E(b^*b)\le\|\pi(a)\xi\|^2\|\pi(b)\xi\|^2$. So $(\pi(a)\xi,\pi(b)\xi)\mapsto\lambda_E(b^*a)$ is a well defined bounded positive sesquilinear form of norm at most one on the dense subspace $\pi(\cA)\xi$, and there is an operator $0\le T_E\le1$ with $\langle T_E\pi(a)\xi,\pi(b)\xi\rangle=\lambda_E(b^*a)$. For $c\in\cA$, $\langle T_E\pi(c)\pi(a)\xi,\pi(b)\xi\rangle=\lambda_E(b^*ca)=\langle T_E\pi(a)\xi,\pi(c^*b)\xi\rangle=\langle\pi(c)T_E\pi(a)\xi,\pi(b)\xi\rangle$, so $T_E\in\pi(\cA)'$, and \eqref{eq:TE} is the case $b=1$. If $T,T'\in\pi(\cA)'$ both satisfy \eqref{eq:TE}, then $\langle(T-T')\pi(a)\xi,\pi(b)\xi\rangle=\langle\pi(b^*a)(T-T')\xi,\xi\rangle=0$ for all $a,b$, so $T=T'$. By uniqueness $E\mapsto T_E$ is finitely additive and $T_X=1$. For $w\in Q$ define
+\[
+\hat\lambda_E(w)=\langle wT_E\xi,\xi\rangle=\langle wT_E^{1/2}\xi,T_E^{1/2}\xi\rangle,
+\]
+using $T_E^{1/2}\in Q'$. Then $\hat\lambda_E$ is a positive normal functional on $Q$, $\hat\lambda_E\circ\pi=\lambda_E$, $\hat\lambda_E(1)=m(E)$, and $\hat\lambda_X(w)=\langle w\xi,\xi\rangle$.
+
+\emph{Step 2: countable additivity on all of $Q$.} Let $E=\bigsqcup_{n\ge1}E_n$ be a disjoint union of Borel sets and $R_N=T_{E\setminus\bigcup_{n\le N}E_n}=T_E-\sum_{n\le N}T_{E_n}\ge0$, an element of $Q'$. For $w\in Q$,
+\[
+\Big|\hat\lambda_E(w)-\sum_{n\le N}\hat\lambda_{E_n}(w)\Big|=|\langle wR_N^{1/2}\xi,R_N^{1/2}\xi\rangle|\le\|w\|\,\langle R_N\xi,\xi\rangle=\|w\|\,m\Big(E\setminus\bigcup_{n\le N}E_n\Big)\longrightarrow0.
+\]
+So for fixed $w\in Q$, $E\mapsto\hat\lambda_E(w)$ is a complex measure with $|\hat\lambda_E(w)|\le\|w\|\,m(E)$. This holds for every $w\in Q$, not only for $w\in\pi(\cA)$.
+
+\emph{Step 3: a positive set detecting $y$.} Let $y=y^*\in Q$, $y\neq0$, and $0<r<\|y\|$. Both sides of the claimed identity are unchanged if $y$ is replaced by $-y$, so we may assume $\max\sigma(y)=\|y\|$. Then $\sup_{\|\eta\|=1}\langle y\eta,\eta\rangle=\|y\|>r$. Since $\eta\mapsto\langle y\eta,\eta\rangle-r\|\eta\|^2$ is continuous and $\pi(\cA)\xi$ is dense, there is $c\in\cA$ with
+\begin{equation}\label{eq:c}
+\langle y\pi(c)\xi,\pi(c)\xi\rangle>r\,\|\pi(c)\xi\|^2.
+\end{equation}
+Put $\nu(E)=\hat\lambda_E(\pi(c)^*y\pi(c))$ and $k(x)=\rho_x(c^*c)$. By Step 2, $\nu$ is a real measure, and $k$ is continuous and nonnegative. From $-\|y\|\pi(c)^*\pi(c)\le\pi(c)^*y\pi(c)\le\|y\|\pi(c)^*\pi(c)$ and positivity of $\hat\lambda_E$,
+\[
+|\nu(E)|\le\|y\|\,\hat\lambda_E(\pi(c^*c))=\|y\|\int_Ek\,dm .
+\]
+In particular $\nu\ll m$, and the Radon--Nikodym theorem for finite measures gives a Borel function $h:X\to\R$ with $\nu(E)=\int_Eh\,dm$ for all Borel $E$. We fix this Borel representative. Then $|h|\le\|y\|k$ almost everywhere: if $N_+=\{h>\|y\|k\}$ had positive measure, then $\nu(N_+)-\|y\|\int_{N_+}k\,dm=\int_{N_+}(h-\|y\|k)\,dm>0$, contradicting the bound; similarly for $N_-=\{h<-\|y\|k\}$. Now $\nu(X)=\langle\pi(c)^*y\pi(c)\xi,\xi\rangle$ because $T_X=1$, and $\|\pi(c)\xi\|^2=\lambda(c^*c)=\int_Xk\,dm$, so \eqref{eq:c} reads $\int_X(h-rk)\,dm>0$. Hence $E'=\{h>rk\}$ has positive measure. On $\{k=0\}$ we have $h\le\|y\|k=0=rk$ almost everywhere, so $m(E'\cap\{k=0\})=0$, and there is $n$ with $m(E'\cap\{k\ge1/n\})>0$. Put $\delta=1/n$ and
+\[
+E_0=\{x\in X:h(x)>rk(x),\ k(x)\ge\delta\},
+\]
+a Borel set of positive measure.
+
+\emph{Step 4: a compact set with full local mass.} By inner regularity there is a compact $K\subseteq E_0$ with $m(K)>0$. Let $\mu=m(\,\cdot\cap K)$ and $Y=\supp\mu$ (Section~\ref{sec:radon}). Then $Y\subseteq K$, because $X\setminus K$ is a $\mu$-null open set; $Y$ is compact; and, since $\mu(X\setminus Y)=0$, we have $\mu(U)=\mu(U\cap Y)=m(U\cap Y\cap K)\le m(U\cap Y)$ for every Borel $U$. In particular $m(Y)\ge\mu(X)=m(K)>0$, and $m(Y\cap U)\ge\mu(U)>0$ for every open $U$ meeting $Y$. On $Y$ we have $k\ge\delta$ and $h>rk$ pointwise.
+
+\emph{Step 5: a pure parameter and localized states.} By outer-fullness there is $x_0\in Y$ with $\rho_{x_0}$ pure. Let $\cU$ be the set of open neighbourhoods of $x_0$, directed by reverse inclusion. For $U\in\cU$ put $E_U=Y\cap U$. Then $m(E_U)>0$ and $\lambda_{E_U}(c^*c)=\int_{E_U}k\,dm\ge\delta\,m(E_U)>0$, so
+\[
+\varphi_U(w)=\frac{\hat\lambda_{E_U}(\pi(c)^*w\pi(c))}{\lambda_{E_U}(c^*c)}\qquad(w\in Q)
+\]
+is a state of $Q$. First, $\varphi_U(y)=\nu(E_U)/\int_{E_U}k\,dm=\int_{E_U}h\,dm/\int_{E_U}k\,dm\ge r$, since $h>rk$ on $E_U$. Second, let $a\in\cA$. On the open set $W=\{k>\delta/2\}\supseteq Y$ the function $g_a(x)=\rho_x(c^*ac)/\rho_x(c^*c)$ is continuous, and
+\[
+\varphi_U(\pi(a))=\frac{\int_{E_U}\rho_x(c^*ac)\,dm(x)}{\int_{E_U}k\,dm}=\frac{\int_{E_U}g_a\,k\,dm}{\int_{E_U}k\,dm},
+\]
+so
+\[
+|\varphi_U(\pi(a))-g_a(x_0)|\le\sup_{x\in E_U}|g_a(x)-g_a(x_0)|.
+\]
+By continuity of $g_a$ at $x_0$ the right side tends to $0$ along $\cU$. No interchange of a limit and an integral is involved.
+
+\emph{Step 6: a cluster point.} By Banach--Alaoglu, the net $(\varphi_U)_{U\in\cU}$ has a cluster point $\varphi\in S(Q)$; let $(\varphi_{U_j})$ be a subnet converging to $\varphi$ pointwise on $Q$. Evaluation at the fixed elements $y$ and $\pi(a)$ is continuous, so $\varphi(y)\ge r$ and
+\[
+\varphi(\pi(a))=g_a(x_0)=\frac{\rho_{x_0}(c^*ac)}{\rho_{x_0}(c^*c)}\qquad(a\in\cA),
+\]
+where $\rho_{x_0}(c^*c)=k(x_0)\ge\delta>0$. The right side is the vector state of the irreducible GNS representation of $\rho_{x_0}$ at the unit vector $\pi_{\rho_{x_0}}(c)\xi_{\rho_{x_0}}/\|\pi_{\rho_{x_0}}(c)\xi_{\rho_{x_0}}\|$, hence a pure state of $\cA$. So $\varphi\in\cP_\lambda$ and $|\varphi(y)|\ge r$. As $r<\|y\|$ was arbitrary, $\sup_{\chi\in\cP_\lambda}|\chi(y)|\ge\|y\|$. The reverse inequality holds because states have norm one.
+\end{proof}
+
+\begin{remark}\label{rem:pen}
+The states in $\cP_\lambda$ need not be normal; for instance, if $Q$ is a factor of type II, no normal state of $Q$ restricts to a pure state of $\cA$. The proof never evaluates a state of $Q$ at a limit of a net of operators: every limit in Step~6 is a limit of states evaluated at a \emph{fixed} element of $Q$. Neither nuclearity nor any separation property is used in Theorem~\ref{thm:pen}. The selfadjointness of $y$ cannot be dropped: for $\cA=M_2$, a pure state $\lambda$ (with the one-point ensemble) and $y=e_{12}$, every state $\chi$ of $Q=M_2$ has $|\chi(y)|\le1/2$, while $\|y\|=1$. For arbitrary $y\in Q$, applying the theorem to $y^*y$ gives $\|y\|^2=\sup_{\chi\in\cP_\lambda}\chi(y^*y)$.
+\end{remark}
+
+\section{Outer-full representation recovery}\label{sec:ofr}
+\begin{construction}[the common net]\label{con:net}
+Let $B\subseteq\cA$ be a unital pair with $B$ nuclear. Let $I$ be the set of pairs $i=(F,\varepsilon)$ with $F\subseteq B$ finite and $\varepsilon>0$, directed by $(F,\varepsilon)\le(F',\varepsilon')$ if $F\subseteq F'$ and $\varepsilon'\le\varepsilon$. By Input~\ref{in:ce}, for each $i=(F,\varepsilon)$ choose $k_i\in\N$ and completely positive contractions $\phi_i:B\to M_{k_i}$, $\psi_i:M_{k_i}\to B$ with $\|\psi_i\phi_i(b)-b\|<\varepsilon$ for $b\in F$. Since $B$ is an operator system in $\cA$, Input~\ref{in:arv} gives completely positive $\tilde\phi_i:\cA\to M_{k_i}$ extending $\phi_i$ with $\|\tilde\phi_i\|=\|\phi_i\|\le1$. Put
+\[
+L_i=\psi_i\circ\tilde\phi_i:\cA\to B .
+\]
+Each $L_i$ is a completely positive contraction, and $\lim_i\|L_i(b)-b\|=0$ for every $b\in B$. The net $(L_i)_{i\in I}$ is chosen once; it does not depend on any state or representation.
+\end{construction}
+
+\begin{theorem}[OFR, outer-full representation recovery]\label{thm:ofr}
+Let $B\subseteq\cA$ be a unital pair such that $B$ is nuclear and separates $P(\cA)$, and let $(L_i)$ be as in Construction~\ref{con:net}. Let $\lambda\in S(\cA)$ be outer-full. Then
+\[
+\pi_\lambda(L_i(a))\longrightarrow\pi_\lambda(a)\quad\text{ultraweakly, for every }a\in\cA,
+\]
+along the whole net, and $\pi_\lambda(B)''=\pi_\lambda(\cA)''$.
+\end{theorem}
+\begin{proof}
+Write $\pi=\pi_\lambda$, $P=\pi(B)''$, $Q=\pi(\cA)''$ and $\Phi_i=\pi\circ L_i:\cA\to P$. Each $\Phi_i$ is a completely positive contraction.
+
+\emph{Step 1: cluster maps.} Let $\Omega=\prod_{a\in\cA}\{x\in P:\|x\|\le\|a\|\}$, each factor with the ultraweak topology. By Banach--Alaoglu and Tychonoff, $\Omega$ is compact Hausdorff, and $(\Phi_i)$ is a net in $\Omega$. Let $\Phi\in\Omega$ be any cluster point, and $(\Phi_{i_j})$ a subnet with $\Phi_{i_j}(a)\to\Phi(a)$ ultraweakly for every $a$. Then $\Phi:\cA\to P$ is linear. It is completely positive: if $[a_{kl}]\ge0$ in $M_n(\cA)$ and $\eta_1,\dots,\eta_n\in H$, then $\sum_{k,l}\langle\Phi(a_{kl})\eta_l,\eta_k\rangle=\lim_j\sum_{k,l}\langle\Phi_{i_j}(a_{kl})\eta_l,\eta_k\rangle\ge0$, since vector functionals are ultraweakly continuous. For $b\in B$, $\|\Phi_i(b)-\pi(b)\|\le\|L_i(b)-b\|\to0$, so
+\begin{equation}\label{eq:PhiB}
+\Phi(b)=\pi(b)\qquad(b\in B).
+\end{equation}
+In particular $\Phi(1)=1$. At this point $\Phi$ is a fixed completely positive map; no state has been used.
+
+\emph{Step 2: composition with a possibly singular state.} Let $\chi\in\cP_\lambda$ (Theorem~\ref{thm:pen}), so $\chi\in S(Q)$ and $\rho:=\chi\circ\pi\in P(\cA)$. Since $\Phi$ is positive with $\Phi(1)=1$ and $\chi$ is a state of $Q\supseteq P$, the functional $\sigma:=\chi\circ\Phi$ is a state of $\cA$. No continuity of $\chi$ is needed to define it. By \eqref{eq:PhiB}, $\sigma(b)=\chi(\pi(b))=\rho(b)$ for $b\in B$. By Proposition~\ref{prop:ue}(2), $\sigma=\rho$, that is,
+\begin{equation}\label{eq:chiPhi}
+\chi(\Phi(a))=\chi(\pi(a))\qquad(a\in\cA,\ \chi\in\cP_\lambda).
+\end{equation}
+We never write $\chi(\Phi(a))=\lim_j\chi(\Phi_{i_j}(a))$, which would be unjustified for singular $\chi$.
+
+\emph{Step 3: identification.} Let $a=a^*\in\cA$. Since $\Phi$ is positive, $\Phi(a)$ is selfadjoint, and $y=\Phi(a)-\pi(a)$ is a selfadjoint element of $Q$ with $\chi(y)=0$ for all $\chi\in\cP_\lambda$ by \eqref{eq:chiPhi}. Theorem~\ref{thm:pen} gives $y=0$. By linearity $\Phi=\pi$.
+
+\emph{Step 4: convergence of the whole net.} Step~3 shows that the net $(\Phi_i)$ in the compact Hausdorff space $\Omega$ has $\pi$ as its only cluster point. Such a net converges: otherwise there are an open neighbourhood $N$ of $\pi$ and a cofinal set of indices $i$ with $\Phi_i\notin N$; the corresponding subnet has a cluster point in the compact set $\Omega\setminus N$, which is a cluster point of $(\Phi_i)$ different from $\pi$. Hence $\pi(L_i(a))\to\pi(a)$ ultraweakly for every $a$. Finally $\pi(\cA)=\Phi(\cA)\subseteq P$, so $Q\subseteq P\subseteq Q$.
+\end{proof}
+
+\begin{corollary}[common-net separation]\label{cor:ofr}
+Under the hypotheses of Theorem~\ref{thm:ofr}, if $\lambda,\mu\in S(\cA)$ are outer-full and $\lambda|_B=\mu|_B$, then $\lambda=\mu$.
+\end{corollary}
+\begin{proof}
+For $a\in\cA$, the vector functional $\langle\,\cdot\,\xi_\lambda,\xi_\lambda\rangle$ is ultraweakly continuous on $\pi_\lambda(\cA)''$, so Theorem~\ref{thm:ofr} gives $\lambda(a)=\lim_i\lambda(L_i(a))$, and likewise $\mu(a)=\lim_i\mu(L_i(a))$, along the same net. Since $L_i(a)\in B$, $\lambda(L_i(a))=\mu(L_i(a))$ for every $i$. Hence $\lambda(a)=\mu(a)$.
+\end{proof}
+
+The corollary needs convergence of the \emph{same} net in both representations. Equality of the bicommutants $\pi_\lambda(B)''=\pi_\lambda(\cA)''$ and $\pi_\mu(B)''=\pi_\mu(\cA)''$ alone would not suffice.
+
+\begin{proposition}[the separable case]\label{prop:sep}
+Let $\cA$ be a separable unital C$^*$-algebra and $B\subseteq\cA$ a nuclear C$^*$-subalgebra with $1_\cA\in B$. If $B$ separates $P(\cA)$, then $B=\cA$. Equivalently: if $B\neq\cA$, there are pure states $\varphi\neq\psi$ of $\cA$ with $\varphi|_B=\psi|_B$.
+\end{proposition}
+\begin{proof}
+Assume that $B$ separates $P(\cA)$, and let $(L_i)$ be the net of Construction~\ref{con:net} for the unital pair $B\subseteq\cA$.
+
+\emph{Step 1: every state is outer-full.} Let $\lambda\in S(\cA)$. Since $\cA$ is separable, $X=S(\cA)$ with the weak$^*$ topology is a compact metrizable space. Input~\ref{in:bdl} gives a Borel probability measure $\mu$ on $X$ with $\mu(P(\cA))=1$, where $P(\cA)$ is a $G_\delta$, hence Borel, subset of $X$, and with $\lambda(a)=\int_X\theta(a)\,d\mu(\theta)$ for $a\in\cA$. On a compact metrizable space every Borel probability measure is Radon (Section~\ref{sec:radon}), and the map $\theta\mapsto\rho_\theta=\theta$ is weak$^*$ continuous. So $(X,\mu,\theta\mapsto\theta)$ is an ensemble for $\lambda$. If $K\subseteq X$ is compact with $\mu(K)>0$, then $\mu(K\cap P(\cA))=\mu(K)>0$, so $K$ contains a pure state. Hence the ensemble is outer-full.
+
+\emph{Step 2: weak convergence.} Let $a\in\cA$. By Step 1 and Theorem~\ref{thm:ofr}, $\pi_\lambda(L_i(a))\to\pi_\lambda(a)$ ultraweakly for every $\lambda\in S(\cA)$; evaluating the ultraweakly continuous vector functional at $\xi_\lambda$ gives $\lambda(L_i(a))\to\lambda(a)$. Every bounded linear functional on $\cA$ is a linear combination of four states, so $f(L_i(a))\to f(a)$ for every $f\in\cA^*$; that is, $L_i(a)\to a$ in the weak topology $\sigma(\cA,\cA^*)$.
+
+\emph{Step 3: conclusion.} $B$ is a norm closed subspace of $\cA$, hence weakly closed, and $L_i(a)\in B$ for every $i$. So $a\in B$. As $a$ was arbitrary, $B=\cA$. The second formulation is the contrapositive.
+\end{proof}
+
+\begin{remark}\label{rem:sep}
+Proposition~\ref{prop:sep} is classical: it is contained in Bunce's Corollary~4 \cite{bunce} (separable nuclear $B$) and follows from Sakai's theorem \cite{sakai} together with later results on nuclearity. So PEN and OFR do not yield an unexpectedly strong separable consequence, which we regard as a consistency check. We nevertheless give the proof above because it uses only Inputs~\ref{in:ce}, \ref{in:arv} and \ref{in:bdl} and the results of this paper, and the main proof (Section~\ref{sec:proof}) applies it to a separable head of $A$. What is new is that the argument works with a net and with outer-full rather than all states, which is what the nonseparable setting requires.
+\end{remark}
+
+\section{Block-product states are outer-full}\label{sec:bop}
+\begin{theorem}[BOP]\label{thm:bop}
+Let $T$ be an arbitrary index set, $(\cD_t)_{t\in T}$ separable unital C$^*$-algebras, $\cD=\bigotimes_{t\in T}\cD_t$, $\lambda_t\in S(\cD_t)$ and $\lambda=\bigotimes_{t\in T}\lambda_t$. Then $\lambda$ is outer-full.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: block measures.} For each $t$, Input~\ref{in:bdl} gives a Borel probability measure $\mu_t$ on the compact metrizable space $S(\cD_t)$ with barycenter $\lambda_t$ and $\mu_t(P(\cD_t))=1$. Let $X_t=\supp\mu_t$, a compact metrizable space, and let $m_t$ be $\mu_t$ regarded as a measure on $X_t$; it has full support and $m_t(X_t)=1$. Put $G_t=X_t\cap P(\cD_t)$, a Borel set with $m_t(G_t)=1$; in particular $G_t\neq\emptyset$. We do not need $G_t$ to be closed.
+
+\emph{Step 2: the Radon product measure.} Let $X=\prod_{t\in T}X_t$, compact Hausdorff by Tychonoff. For $S\subseteq T$ let $X_S=\prod_{t\in S}X_t$ and $\pi_S:X\to X_S$ the projection. For countable $S$, $X_S$ is compact metrizable, its Borel $\sigma$-algebra is the product $\sigma$-algebra, and we let $m_S=\bigotimes_{t\in S}m_t$ be the product probability measure; it is Radon. For finite $F$ and $f\in C(X_F)$ put $\Lambda(f\circ\pi_F)=\int_{X_F}f\,dm_F$. This is well defined: if $f\circ\pi_F=g\circ\pi_G$, let $E=F\cup G$; since $\pi_E$ is onto, $f\circ p_{EF}=g\circ p_{EG}$ on $X_E$ (with the obvious projections $p$), and Fubini's theorem for the finite product $m_E=m_F\otimes m_{E\setminus F}$ gives $\int_{X_F}f\,dm_F=\int_{X_E}f\circ p_{EF}\,dm_E=\int_{X_G}g\,dm_G$. The continuous finite-coordinate functions form a unital selfadjoint subalgebra of $C(X)$ that separates points, so it is dense by the classical Stone--Weierstrass theorem. $\Lambda$ is positive with $\Lambda(1)=1$, hence extends to a state of $C(X)$, and the Riesz--Markov theorem gives a Radon probability measure $m$ on $X$ with $\int g\,dm=\Lambda(g)$.
+
+For countable $S\subseteq T$, the image measure $(\pi_S)_*m$ is a Borel probability measure on the compact metrizable $X_S$ that agrees with $m_S$ on continuous finite-coordinate functions, which are dense in $C(X_S)$. Hence
+\begin{equation}\label{eq:push}
+(\pi_S)_*m=m_S\qquad(S\subseteq T\text{ countable}).
+\end{equation}
+If $S$ is countable, $F$ is finite and $S\cap F=\emptyset$, then $m_{S\cup F}=m_S\otimes m_F$ on $X_{S\cup F}=X_S\times X_F$ (both are probability measures agreeing on finite-dimensional measurable cylinders), so by \eqref{eq:push}
+\begin{equation}\label{eq:rect}
+m\big(\pi_S^{-1}(V)\cap\pi_F^{-1}(W)\big)=m_S(V)\,m_F(W)\qquad(V\subseteq X_S,\ W\subseteq X_F\text{ Borel}).
+\end{equation}
+Every nonempty open subset of $X_F$ ($F$ finite) has positive $m_F$-measure, since it contains a product of nonempty open sets.
+
+\emph{Step 3: the parameter map.} For $x=(x_t)\in X$ let $\rho_x=\bigotimes_tx_t\in S(\cD)$. For $a=\prod_{t\in F}a_t$ with $F$ finite and $a_t\in\cD_t$, $\rho_x(a)=\prod_{t\in F}x_t(a_t)$ is a continuous function of $x$, and so is $\rho_x(a)$ for finite sums of such $a$. For general $a\in\cD$ choose such sums $a_n$ with $\|a-a_n\|\to0$; then $\sup_x|\rho_x(a)-\rho_x(a_n)|\le\|a-a_n\|$, so $x\mapsto\rho_x(a)$ is a uniform limit of continuous functions. Thus $x\mapsto\rho_x$ is weak$^*$ continuous. No countability of $T$ is used.
+
+\emph{Step 4: barycenter.} For $a=\prod_{t\in F}a_t$ as above, by \eqref{eq:push} and Fubini on the finite product,
+\[
+\int_X\rho_x(a)\,dm(x)=\int_{X_F}\prod_{t\in F}x_t(a_t)\,dm_F(x)=\prod_{t\in F}\int_{X_t}x_t(a_t)\,dm_t(x_t)=\prod_{t\in F}\lambda_t(a_t)=\lambda(a).
+\]
+Both sides are linear in $a$ and bounded by $\|a\|$, and such sums are dense, so $\lambda(a)=\int_X\rho_x(a)\,dm(x)$ for all $a\in\cD$. Only finite product integration is used.
+
+\emph{Step 5: countable-coordinate saturation.} Let $K\subseteq X$ be compact with $m(K)>0$. For $n\ge1$, outer regularity gives an open $U_n\supseteq K$ with $m(U_n)<m(K)+1/n$. Each $x\in K$ has an open neighbourhood whose closure lies in $U_n$, and inside it a basic open cylinder $O_x$ (depending on finitely many coordinates); the closure of $O_x$ is again a set depending on finitely many coordinates and lies in $U_n$. Finitely many $O_x$ cover $K$; let $V_n$ be the union of their closures. Then $K\subseteq V_n\subseteq U_n$, and $V_n=\pi_{F_n}^{-1}(C_n)$ for a finite $F_n\subseteq T$ and a closed $C_n\subseteq X_{F_n}$. Let $S=\bigcup_nF_n$, which is countable, and
+\[
+\Gamma=\bigcap_nV_n=\pi_S^{-1}(\Gamma_S),\qquad \Gamma_S=\{z\in X_S:\ z|_{F_n}\in C_n\text{ for all }n\},
+\]
+with $\Gamma_S$ closed in $X_S$. Then $K\subseteq \Gamma\subseteq U_n$ for all $n$, so $m(\Gamma)=m(K)$.
+
+\emph{Step 6: a product set inside $K$.} Let $\nu=m(\,\cdot\cap \Gamma)$. Since $K\subseteq \Gamma$, $\nu(X\setminus K)=m(\Gamma)-m(K)=0$, and $X\setminus K$ is open, so $\supp\nu\subseteq K$. Let $Z=\supp\big(m_S(\,\cdot\cap \Gamma_S)\big)\subseteq X_S$. By \eqref{eq:push}, $m_S(\Gamma_S)=m(\Gamma)=m(K)>0$, so $m_S(Z)\ge m_S(Z\cap \Gamma_S)=m_S(\Gamma_S)>0$. We claim
+\begin{equation}\label{eq:ZK}
+Z\times X_{T\setminus S}\subseteq\supp\nu\subseteq K .
+\end{equation}
+Let $x\in X$ with $\pi_S(x)\in Z$. A basic open neighbourhood of $x$ contains a set $\pi_S^{-1}(V)\cap\pi_F^{-1}(W)$ with $V\subseteq X_S$ open containing $\pi_S(x)$, $F\subseteq T\setminus S$ finite and $W\subseteq X_F$ open nonempty. By \eqref{eq:rect},
+\[
+\nu\big(\pi_S^{-1}(V)\cap\pi_F^{-1}(W)\big)=m\big(\pi_S^{-1}(V\cap \Gamma_S)\cap\pi_F^{-1}(W)\big)=m_S(V\cap \Gamma_S)\,m_F(W)>0,
+\]
+because $\pi_S(x)\in\supp(m_S(\,\cdot\cap \Gamma_S))$ and $m_F$ has full support. Hence $x\in\supp\nu$, proving \eqref{eq:ZK}.
+
+\emph{Step 7: choice of pure parameters.} The set $\prod_{t\in S}G_t=\bigcap_{t\in S}p_t^{-1}(G_t)$ is a countable intersection of Borel subsets of $X_S$ of $m_S$-measure one, so it has measure one and meets $Z$. Choose $z\in Z\cap\prod_{t\in S}G_t$, and for $t\notin S$ choose $x_t\in G_t$ (axiom of choice). The point $x$ with $\pi_S(x)=z$ and these coordinates outside $S$ lies in $K$ by \eqref{eq:ZK}, and every coordinate $x_t$ is a pure state of $\cD_t$.
+
+\emph{Step 8: purity of the infinite product.} For finite $F$, $\bigotimes_{t\in F}x_t$ is the vector state of the tensor product representation $\pi_F=\bigotimes_{t\in F}\pi_{x_t}$ of $\cD_F$ on $H_F=\bigotimes_{t\in F}H_{x_t}$ at the tensor product of the cyclic vectors. This representation is irreducible:
+\[
+\Big(\bigotimes_{t\in F}\pi_{x_t}(\cD_t)\Big)''=\mathop{\overline{\bigotimes}}_{t\in F}\BH(H_{x_t})=\BH(H_F).
+\]
+Indeed, each $\pi_{x_t}$ is irreducible, so by the bicommutant and Kaplansky density theorems the unit ball of $\pi_{x_t}(\cD_t)$ is weak operator dense in the unit ball of $\BH(H_{x_t})$; as ampliation $T\mapsto1\otimes\cdots\otimes T\otimes\cdots\otimes1$ is weak operator continuous on bounded sets, an operator commuting with $\pi_F(\cD_F)$ commutes with $1\otimes\cdots\otimes\BH(H_{x_t})\otimes\cdots\otimes1$ for every $t\in F$, hence with all products of such operators, which include the rank-one operators between elementary tensors of a product basis; so it is a scalar. Hence $\rho_x|_{\cD_F}$ is a vector state of an irreducible representation, so it is pure. If $\rho_x=s\mu+(1-s)\mu'$ with $\mu,\mu'\in S(\cD)$ and $0<s<1$, restricting to $\cD_F$ gives $\mu|_{\cD_F}=\rho_x|_{\cD_F}$ for every finite $F$, and density of $\bigcup_F\cD_F$ gives $\mu=\rho_x$. So $\rho_x\in P(\cD)$, and $K$ contains a pure parameter.
+\end{proof}
+
+\begin{remark}\label{rem:inner}
+BOP does not assert that $\{x:\rho_x\text{ pure}\}$ is measurable or has positive inner measure. The tempting inference ``$m_t(G_t)=1$ for each $t$, hence $m(\prod_tG_t)=1$'' takes an uncountable intersection of conull sets and is not used. In fact the inner measure can be zero. By Step~8, $\rho_x$ is pure if every $x_t$ is pure; conversely, if some $x_t=s\omega+(1-s)\omega'$ with $\omega\neq\omega'$ and $0<s<1$, then $\rho_x$ is the same convex combination of the two distinct product states obtained by replacing $x_t$ by $\omega$ and by $\omega'$. So $\{x:\rho_x\text{ pure}\}=\prod_tG_t$. If $G_t\neq X_t$ for uncountably many $t$, then by Step~6 every compact $K$ with $m(K)>0$ contains $Z\times X_{T\setminus S}$ with $S$ countable and $Z\neq\emptyset$, hence a point with a coordinate in $X_t\setminus G_t$ for some $t\notin S$; so no such $K$ lies in $\prod_tG_t$, and by inner regularity $\prod_tG_t$ has inner measure zero. This happens, for example, for $\aleph_1$ copies of $\cD_t=\bigotimes_{n\ge1}M_2$ when the measure $\mu_t$ in Step~1 is chosen to give mass $2^{1-n}$ ($n\ge2$) to the pure state that is the Bell state $(e_1\otimes e_1+e_2\otimes e_2)/\sqrt2$ on the sites $1,n$ and the vector state at $e_1$ elsewhere: these states converge weak$^*$ to the mixed product state with the normalized trace at site $1$ and the vector state at $e_1$ elsewhere, which therefore lies in $X_t=\supp\mu_t$.
+\end{remark}
+
+\section{Factor states cluster uniformly}\label{sec:ftc}
+\begin{lemma}[FTC, uniform factorial tail clustering]\label{lem:ftc}
+Let $I$ be any set, $A_I=\bigotimes_{\xi\in I}M_2$, and let $\varphi$ be a factorial state of $A_I$. For every $a\in A_I$ and $\varepsilon>0$ there is a finite $F\subseteq I$ such that
+\[
+|\varphi(ab)-\varphi(a)\varphi(b)|\le\varepsilon\|b\|\qquad(b\in A_{I\setminus F}).
+\]
+If $F$ has this property, so does every finite $F'\supseteq F$. Hence for finitely many elements $a_1,\dots,a_n$ and finitely many factorial states one finite set $F$ works for all of them.
+\end{lemma}
+\begin{proof}
+The second statement holds because $A_{I\setminus F'}\subseteq A_{I\setminus F}$; the third follows by taking unions. For the first, it suffices to treat contractions $b$. Suppose it fails for some $a$ and $\varepsilon$. Then for every finite $F\subseteq I$ there is a contraction $b_F\in A_{I\setminus F}$ with $|\varphi(ab_F)-\varphi(a)\varphi(b_F)|>\varepsilon$. Direct the finite subsets of $I$ by inclusion. If $c\in A_G$ with $G$ finite, then $[b_F,c]=0$ for $F\supseteq G$; for general $c\in A_I$ and finitely supported $c'$, $\|[b_F,c]\|\le2\|c-c'\|+\|[b_F,c']\|$. Hence $\|[b_F,c]\|\to0$ for every $c\in A_I$.
+
+Let $\pi=\pi_\varphi$, $\xi=\xi_\varphi$. The unit ball of $\pi(A_I)''$ is ultraweakly compact, so a subnet $\pi(b_{F_j})$ converges ultraweakly to some $v\in\pi(A_I)''$. For $c\in A_I$ and vectors $\eta,\zeta$,
+\[
+|\langle(v\pi(c)-\pi(c)v)\eta,\zeta\rangle|=\lim_j|\langle\pi([b_{F_j},c])\eta,\zeta\rangle|\le\lim_j\|[b_{F_j},c]\|\,\|\eta\|\|\zeta\|=0,
+\]
+using that $w\mapsto\langle w\pi(c)\eta,\zeta\rangle$ and $w\mapsto\langle w\eta,\pi(c)^*\zeta\rangle$ are ultraweakly continuous. So $v\in\pi(A_I)'\cap\pi(A_I)''$, which is $\C1$ because $\varphi$ is factorial; write $v=s1$. Then $\varphi(ab_{F_j})=\langle\pi(b_{F_j})\xi,\pi(a)^*\xi\rangle\to s\varphi(a)$ and $\varphi(b_{F_j})\to s$, so $\varphi(ab_{F_j})-\varphi(a)\varphi(b_{F_j})\to0$, contradicting the choice of $b_F$.
+\end{proof}
+
+\section{Elementary cuts}\label{sec:cuts}
+Fix the following data. $B\subseteq A$ is a C$^*$-subalgebra (in Sections~\ref{sec:cuts} and \ref{sec:bfl} no further assumption on $B$ is needed). Let $\be:\omega_1\times\{1,2\}^2\to A$ be the map $(\xi,p,q)\mapsto e^{(\xi)}_{pq}$. A \emph{description} is a finite list of pairs $(\lambda_r,s_r)$ with $\lambda_r\in\Qi$ and $s_r$ a finite list of triples $(\xi,p,q)$ with distinct $\xi$; let $\Ev$ be the map sending a description to the rational expression $\sum_r\lambda_r\prod_{(\xi,p,q)\in s_r}e^{(\xi)}_{pq}$. The map $\be$ is part of the chosen tensor presentation of $A$ and is not claimed to be definable from the C$^*$-algebra structure alone; $\Ev$ is defined from $\be$ and the operations of $A$. Both belong to $H(\Theta)$ (Section~\ref{sec:prelim}), and we keep them as named parameters.
+
+\begin{definition}\label{def:adm}
+An \emph{admissible model} is a countable $M\prec H(\Theta)$ with $A,B,\be,\Ev\in M$ (here $A$ is the structure of Section~\ref{sec:prelim}). We write $\delta_M=M\cap\omega_1$.
+\end{definition}
+
+\begin{lemma}[standard facts, see \cite{farah}]\label{lem:em}
+Let $M\prec H(\Theta)$ be countable.
+\begin{enumerate}
+\item If a formula with parameters in $M$ has a witness in $H(\Theta)$, it has a witness in $M$.
+\item $\omega\subseteq M$ and $\Qi\subseteq M$. Every finite set or finite list of elements of $M$ belongs to $M$. Every countable element of $M$ is a subset of $M$; in particular every finite set or finite list in $M$ has all its entries in $M$.
+\item $\delta_M$ is a countable ordinal, and $\delta_M\notin M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is the Tarski--Vaught form of elementarity. (2) Natural numbers, elements of $\Qi$, and finite sets or lists of elements of $M$ are definable from elements of $M$. If $x\in M$ is countable and nonempty, $H(\Theta)$ contains a surjection $f:\omega\to x$, so by (1) one lies in $M$, and $f(n)\in M$ for each $n\in\omega$. (3) If $\alpha\in M\cap\omega_1$, then $\alpha$ is countable, so $\alpha\subseteq M$ by (2). Hence $M\cap\omega_1$ is a transitive set of ordinals, an ordinal, and it is countable; it is not an element of itself.
+\end{proof}
+
+\begin{lemma}[the cut]\label{lem:cut}
+Let $M$ be admissible, $\delta=\delta_M$, $D=A_\delta$ and $C=B\cap D$.
+\begin{enumerate}
+\item Every rational expression with coordinates in $\delta$ belongs to $M$.
+\item $A\cap M\subseteq D$, and $A\cap M$ is dense in $D$.
+\item If $d\in A\cap M$, $q\in\mathbb Q$ and $\dist(d,B)<q$, then there is $b\in B\cap M$ with $\|d-b\|<q$, and $b\in C$.
+\item $\dist(d,C)=\dist(d,B)$ for every $d\in D$.
+\item $B\cap M$ is dense in $C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Such an expression is $\Ev$ of a description all of whose entries (elements of $\Qi$, ordinals below $\delta$, indices $1,2$) lie in $M$; the description is in $M$ by Lemma~\ref{lem:em}(2), and $\Ev\in M$.
+
+(2) Let $a\in A\cap M$. In $H(\Theta)$ there is a sequence of descriptions whose values converge to $a$; by Lemma~\ref{lem:em}(1) there is such a sequence $f\in M$. Each $f(n)$ lies in $M$, so all ordinals occurring in it lie in $M\cap\omega_1=\delta$ by Lemma~\ref{lem:em}(2). Hence $\Ev(f(n))\in A_\delta$ and $a\in A_\delta$. Density follows from (1) and density of rational expressions with coordinates in $\delta$.
+
+(3) The statement ``there is $b\in B$ with $\|d-b\|<q$'' has parameters $d,B,q$ in $M$ and a witness, so it has a witness $b\in M$; by (2), $b\in D$, so $b\in C$.
+
+(4) Since $C\subseteq B$, $\dist(d,C)\ge\dist(d,B)$. For $d\in A\cap M$, (3) gives $\dist(d,C)<q$ for every rational $q>\dist(d,B)$, so equality holds. Both sides are $1$-Lipschitz in $d$, and $A\cap M$ is dense in $D$.
+
+(5) Let $c\in C$ and $\varepsilon>0$ rational. By (2) choose $d\in A\cap M$ with $\|c-d\|<\varepsilon$. Then $\dist(d,B)<\varepsilon$, and (3) gives $b\in B\cap M$ with $\|d-b\|<\varepsilon$, so $\|c-b\|<2\varepsilon$.
+\end{proof}
+
+\begin{lemma}[continuous chains]\label{lem:chain}
+Let $M_0$ be admissible. There are countable $M_\alpha\prec H(\Theta)$, $\alpha<\omega_1$, such that $M_\alpha\subseteq M_\beta$ for $\alpha\le\beta$, $M_\alpha\in M_{\alpha+1}$, and $M_\gamma=\bigcup_{\alpha<\gamma}M_\alpha$ for limit $\gamma$. Put $\delta_\alpha=M_\alpha\cap\omega_1$. Then $(\delta_\alpha)$ is strictly increasing, continuous and cofinal in $\omega_1$; the sets $J_\alpha=[\delta_\alpha,\delta_{\alpha+1})$ are countable and nonempty; $\omega_1=\delta_0\sqcup\bigsqcup_{\alpha<\omega_1}J_\alpha$; and every finite set or finite list of ordinals below $\delta_\alpha$ belongs to $M_\alpha$.
+\end{lemma}
+\begin{proof}
+Recursively let $M_{\alpha+1}$ be a countable elementary submodel of $H(\Theta)$ containing $M_\alpha\cup\{M_\alpha\}$ (Löwenheim--Skolem; $M_\alpha\in H(\Theta)$ since it is countable), and take unions at limits; the union of a chain of elementary submodels is an elementary submodel. Each $M_\alpha$ is admissible because $M_0\subseteq M_\alpha$. Since $\delta_\alpha$ is definable from $M_\alpha\in M_{\alpha+1}$, $\delta_\alpha\in M_{\alpha+1}\cap\omega_1=\delta_{\alpha+1}$, so $\delta_\alpha<\delta_{\alpha+1}$. Continuity is clear from $M_\gamma=\bigcup_{\alpha<\gamma}M_\alpha$. By induction $\delta_\alpha\ge\alpha$, so the sequence is cofinal in $\omega_1$. Given $\gamma\ge\delta_0$, let $\alpha$ be least with $\delta_\alpha>\gamma$; then $\alpha\ne0$, and $\alpha$ is not a limit by continuity, so $\alpha=\beta+1$ and $\gamma\in J_\beta$. Disjointness is clear. $J_\alpha\subseteq\delta_{\alpha+1}$ is countable, and $\delta_\alpha\in J_\alpha$. The last statement follows from $\delta_\alpha\subseteq M_\alpha$ and Lemma~\ref{lem:em}(2).
+\end{proof}
+
+\paragraph{Tuples and avoidance.} For $n\in\N$, an \emph{$n$-tuple} is an injective map $\{1,\dots,n\}\to\omega_1$, and a tuple $x$ \emph{avoids} a finite $F\subseteq\omega_1$ if $\ran(x)\cap F=\emptyset$. For a formula $\Psi(x)$ with a distinguished $n$-tuple variable $x$ (and possibly other free variables), let $\Av^{n}_x\Psi$ be the formula
+\[
+\forall F\in[\omega_1]^{<\omega}\ \exists x\ \big(x\text{ is an $n$-tuple avoiding }F\ \wedge\ \Psi(x)\big).
+\]
+
+\begin{theorem}[NFA, nested finite avoidance]\label{thm:nfa}
+Let $(M_\alpha)$ be a chain as in Lemma~\ref{lem:chain}. Let $\gamma_1<\dots<\gamma_m<\omega_1$, $n_1,\dots,n_m\in\N$, and let $k_i$ be an $n_i$-tuple with $\ran(k_i)\subseteq J_{\gamma_i}$. Let $P(x_1,\dots,x_m)$ be a formula, with $x_i$ an $n_i$-tuple variable and all parameters in $M_0$, such that $H(\Theta)\models P(k_1,\dots,k_m)$. For $0\le j\le m$ let
+\[
+P_j(x_1,\dots,x_j)=\Av^{n_{j+1}}_{x_{j+1}}\cdots\Av^{n_m}_{x_m}P(x_1,\dots,x_m),
+\]
+so $P_m=P$ and $P_0$ is a sentence with parameters in $M_0$. Then:
+\begin{enumerate}
+\item $H(\Theta)\models P_j(k_1,\dots,k_j)$ for every $j$; in particular $H(\Theta)\models P_0$.
+\item (Forward selection.) Suppose that, for $1\le i\le m$, a finite set $F_i\subseteq\delta_0$ is specified as soon as $k_1',\dots,k_{i-1}'$ have been chosen. Then one can choose successively $n_i$-tuples $k_i'$ with $\ran(k_i')\subseteq\delta_0$, $k_i'$ avoiding $F_i$ and $H(\Theta)\models P_i(k_1',\dots,k_i')$. In particular $H(\Theta)\models P(k_1',\dots,k_m')$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Downward induction on $j$. For $j=m$ this is the hypothesis. Assume $H(\Theta)\models P_j(k_1,\dots,k_j)$ with $j\ge1$, and suppose $P_{j-1}(k_1,\dots,k_{j-1})=\Av^{n_j}_{x_j}P_j(k_1,\dots,k_{j-1},x_j)$ fails. Then
+\[
+H(\Theta)\models\exists F\in[\omega_1]^{<\omega}\ \forall x\ \big(x\text{ an $n_j$-tuple avoiding }F\ \Rightarrow\ \neg P_j(k_1,\dots,k_{j-1},x)\big).
+\]
+The parameters of this statement are the parameters of $P$, which lie in $M_0\subseteq M_{\gamma_j}$, and $k_1,\dots,k_{j-1}$. For $i<j$ we have $\gamma_i+1\le\gamma_j$, so $\ran(k_i)\subseteq J_{\gamma_i}\subseteq\delta_{\gamma_i+1}$ and $\delta_{\gamma_i+1}\le\delta_{\gamma_j}$, and $k_i\in M_{\gamma_j}$ by Lemma~\ref{lem:chain}. By Lemma~\ref{lem:em}(1) applied to $M_{\gamma_j}$ there is a witness $F\in M_{\gamma_j}$; it is finite, so $F\subseteq M_{\gamma_j}\cap\omega_1=\delta_{\gamma_j}$. But $\ran(k_j)\subseteq J_{\gamma_j}=[\delta_{\gamma_j},\delta_{\gamma_j+1})$, so $k_j$ avoids $F$, while $H(\Theta)\models P_j(k_1,\dots,k_j)$. This contradicts the choice of $F$. Hence $H(\Theta)\models P_{j-1}(k_1,\dots,k_{j-1})$.
+
+(2) Suppose that the tuples $k_1',\dots,k_{i-1}'$ have been chosen with ranges in $\delta_0$ and that $P_{i-1}(k_1',\dots,k_{i-1}')$ holds in $H(\Theta)$; for $i=1$ this is (1). The finite set $F_i\subseteq\delta_0$ and the tuples $k_h'$ ($h<i$) belong to $M_0$ by Lemma~\ref{lem:chain}. Since the formula\[P_{i-1}(k_1',\dots,k_{i-1}')=\Av^{n_i}_{x_i}P_i(k_1',\dots,k_{i-1}',x_i)\]holds in $H(\Theta)$, the statement that some $n_i$-tuple $x$ avoiding $F_i$ satisfies $P_i(k_1',\dots,k_{i-1}',x)$ holds in $H(\Theta)$ and has all its parameters in $M_0$. By Lemma~\ref{lem:em}(1) it has a witness $k_i'\in M_0$, and the entries of $k_i'$ lie in $M_0\cap\omega_1=\delta_0$ by Lemma~\ref{lem:em}(2).
+\end{proof}
+
+The external data (states, clustering witnesses) enter the forward selection only through the finite sets $F_i\subseteq\delta_0$, which belong to $M_0$ however they were chosen. No formula quantifying over the states is reflected.
+
+\section{Block-product lifting of factor-state collisions}\label{sec:bfl}
+Fix a chain $(M_\alpha)$ as in Lemma~\ref{lem:chain}, with $M_0$ admissible. Put $\delta_0=M_0\cap\omega_1$, $D=A_{\delta_0}$, $C=B\cap D$, and let $J_\xi$ ($\xi<\omega_1$) be the blocks of Lemma~\ref{lem:chain}. By Section~\ref{sec:prelim},
+\[
+A=D\otimes\bigotimes_{\xi<\omega_1}A_{J_\xi},
+\]
+and $D$ and every $A_{J_\xi}$ are separable, because $\delta_0$ and $J_\xi$ are countable. Let
+\[
+\cK=\prod_{\xi<\omega_1}\big(S(A_{J_\xi})\times S(A_{J_\xi})\big),
+\]
+compact Hausdorff by Tychonoff. For states $\varphi,\psi$ of $D$ and $k=((\alpha_\xi,\beta_\xi))_\xi\in\cK$ put
+\[
+\rho_k=\varphi\otimes\bigotimes_{\xi<\omega_1}\alpha_\xi,\qquad\sigma_k=\psi\otimes\bigotimes_{\xi<\omega_1}\beta_\xi .
+\]
+As in Step~3 of the proof of Theorem~\ref{thm:bop}, with $\varphi$ and $\psi$ held fixed, $k\mapsto\rho_k(a)$ and $k\mapsto\sigma_k(a)$ are continuous on $\cK$ for every $a\in A$.
+
+\begin{theorem}[BFL, block-product factorial lifting]\label{thm:bfl}
+Let $\varphi,\psi$ be factorial states of $D$ with $\varphi|_C=\psi|_C$. Then there is $k\in\cK$ with $\rho_k|_B=\sigma_k|_B$.
+\end{theorem}
+
+The theorem uses neither nuclearity of $B$ nor any separation property. The heart of the proof is the following finite version.
+
+\begin{lemma}[finite tests]\label{lem:finite}
+Under the hypotheses of Theorem~\ref{thm:bfl}, for all $b_1,\dots,b_\ell\in B$ and $\varepsilon>0$ there is $k\in\cK$ with $|\rho_k(b_j)-\sigma_k(b_j)|<\varepsilon$ for $j=1,\dots,\ell$.
+\end{lemma}
+\begin{proof}
+\emph{Step 0: rational tolerance.} If the assertion holds for some $\varepsilon'\in(0,\varepsilon]$, it holds for $\varepsilon$. Replacing $\varepsilon$ by a positive rational number $\varepsilon'\le\varepsilon$, we may and do assume that $\varepsilon\in\mathbb Q$. Then $\eta=\varepsilon/8$ is rational, so $\eta\in M_0$ by Lemma~\ref{lem:em}(2). (The application in the proof of Theorem~\ref{thm:bfl} uses only $\varepsilon=\min_j1/n_j$, which is rational anyway.)
+
+\emph{Step 1: rational approximants.} Let $\eta=\varepsilon/8$ and choose rational expressions $d_j$ with $\|b_j-d_j\|<\eta$. Let $\Sigma$ be the finite set of all their coordinates and $\Sigma_0=\Sigma\cap\delta_0$. The finitely many blocks meeting $\Sigma\setminus\delta_0$ are $J_{\gamma_1},\dots,J_{\gamma_m}$ with $\gamma_1<\dots<\gamma_m$. Let $K_i=\Sigma\cap J_{\gamma_i}$, $n_i=|K_i|$, and fix an enumeration $k_i$ of $K_i$ as an $n_i$-tuple. Grouping the factors of each monomial by block (they commute), write
+\begin{equation}\label{eq:dj}
+d_j=\sum_{r=1}^{N_j}\lambda_{jr}\,a_{jr,0}\,a_{jr,1}\cdots a_{jr,m},
+\end{equation}
+where $\lambda_{jr}\in\Qi$, $a_{jr,0}$ is a monomial with coordinates in $\Sigma_0$, and $a_{jr,i}$ ($1\le i\le m$) is a monomial with coordinates in $K_i$. All $a_{jr,i}$ have norm $1$. Put $L=\max\{1,\max_j\sum_r|\lambda_{jr}|\}$.
+
+\emph{The case $m=0$.} Then $\Sigma\subseteq\delta_0$, so each $d_j$ is a rational expression with coordinates in $\delta_0$, and $d_j\in A\cap M_0$ by Lemma~\ref{lem:cut}(1). Since $\dist(d_j,B)\le\|d_j-b_j\|<\eta$ and $\eta$ is rational, Lemma~\ref{lem:cut}(3) gives $c_j\in C$ with $\|d_j-c_j\|<\eta$, and $\varphi(c_j)=\psi(c_j)$, so $|\varphi(d_j)-\psi(d_j)|<2\eta$. Take any $k\in\cK$, for instance all block states tracial. Then $\rho_k(d_j)=\varphi(d_j)$ and $\sigma_k(d_j)=\psi(d_j)$, and
+\[
+|\rho_k(b_j)-\sigma_k(b_j)|\le|\rho_k(b_j-d_j)|+|\varphi(d_j)-\psi(d_j)|+|\sigma_k(d_j-b_j)|<4\eta<\varepsilon .
+\]
+This proves the lemma when $m=0$. From now on $m\ge1$.
+
+\emph{Step 2: the reflected formula.} For $n_i$-tuples $x_1,\dots,x_m$, let $d_j[x_1,\dots,x_m]$ be the rational expression obtained from \eqref{eq:dj} by replacing, in each $a_{jr,i}$, the coordinate $k_i(s)$ by $x_i(s)$. This is $\Ev$ applied to a description obtained from a fixed finite template (built from the coefficients $\lambda_{jr}$, the indices of the matrix units, the ordinals in $\Sigma_0$ and the positions $s$) by inserting the entries of the $x_i$; the template belongs to $M_0$ by Lemma~\ref{lem:em}(2), because $\Sigma_0\subseteq\delta_0$. The inserted list is a description (its triples in each monomial have distinct ordinals) whenever the ranges of the $x_i$ are pairwise disjoint and disjoint from $\Sigma_0$; we write $\mathrm{Disj}(x_1,\dots,x_m)$ for this condition and use $d_j[x_1,\dots,x_m]$ only under it. Let $P(x_1,\dots,x_m)$ be the formula
+\[
+\mathrm{Disj}(x_1,\dots,x_m)\ \wedge\ \bigwedge_{j=1}^{\ell}\dist\big(d_j[x_1,\dots,x_m],B\big)<\eta .
+\]
+Its parameters are $A$, $B$, $\Ev$, the templates, $\Sigma_0$ and $\eta$ (and the natural numbers $\ell,m,n_i$); they all lie in $M_0$, $\eta$ because it is rational (Step~0). The constants $L$ and $\kappa$ below, the states $\varphi,\psi$ and the original tail coordinates are not parameters of $P$. It holds at $(k_1,\dots,k_m)$, since $d_j[k_1,\dots,k_m]=d_j$ and $\dist(d_j,B)\le\|d_j-b_j\|<\eta$. Theorem~\ref{thm:nfa} applies.
+
+\emph{Step 3: choosing nearly independent replacement groups.} Let $\kappa=\varepsilon/(4mL)$. We choose $k_1',\dots,k_m'$ by Theorem~\ref{thm:nfa}(2), with $\iota_i:A_{K_i}\to A_{\ran(k_i')}$ the coordinate identification, and put
+\[
+u_{jr,i}=a_{jr,0}\,\iota_1(a_{jr,1})\cdots\iota_i(a_{jr,i})\in D\qquad(0\le i\le m),
+\]
+a contraction (so $u_{jr,0}=a_{jr,0}$). At step $i$, the elements $u_{jr,i-1}$ are already determined. Apply Lemma~\ref{lem:ftc} in $D=A_{\delta_0}$ to the factorial states $\varphi,\psi$, the finitely many elements $u_{jr,i-1}$ and tolerance $\kappa$; this gives a finite $F\subseteq\delta_0$. Let $F_i=F\cup\Sigma_0\cup\bigcup_{h<i}\ran(k_h')$, and choose $k_i'$ avoiding $F_i$. Since $\iota_i(a_{jr,i})\in A_{\ran(k_i')}\subseteq A_{\delta_0\setminus F}$ and $\|\iota_i(a_{jr,i})\|\le1$, we get for $\theta\in\{\varphi,\psi\}$
+\begin{equation}\label{eq:cluster}
+\big|\theta(u_{jr,i})-\theta(u_{jr,i-1})\,\theta(\iota_i(a_{jr,i}))\big|\le\kappa .
+\end{equation}
+
+\emph{Step 4: telescoping.} Fix $j,r$ and $\theta\in\{\varphi,\psi\}$. Let\[p_i=\theta(u_{jr,i}),\qquad q_i=\theta(a_{jr,0})\prod_{h\le i}\theta(\iota_h(a_{jr,h})).\]Then $p_0=q_0$, and by \eqref{eq:cluster} and the bound $|\theta(\iota_i(a_{jr,i}))|\le1$,
+\[
+|p_i-q_i|\le|p_i-p_{i-1}\theta(\iota_i(a_{jr,i}))|+|p_{i-1}-q_{i-1}|\,|\theta(\iota_i(a_{jr,i}))|\le\kappa+|p_{i-1}-q_{i-1}|,
+\]
+so $|p_m-q_m|\le m\kappa$.
+
+\emph{Step 5: the head comparison.} Let $d_j'=d_j[k_1',\dots,k_m']=\sum_r\lambda_{jr}u_{jr,m}$. It is a rational expression with coordinates in $\delta_0$, so $d_j'\in A\cap M_0$ by Lemma~\ref{lem:cut}(1). By Theorem~\ref{thm:nfa}(2), $\dist(d_j',B)<\eta$, and Lemma~\ref{lem:cut}(3) gives $c\in C$ with $\|d_j'-c\|<\eta$. Since $\varphi(c)=\psi(c)$,
+\begin{equation}\label{eq:head}
+|\varphi(d_j')-\psi(d_j')|\le|\varphi(d_j'-c)|+|\psi(c-d_j')|<2\eta .
+\end{equation}
+
+\emph{Step 6: block-product states.} For $1\le i\le m$ let $\xi=\gamma_i$ and $A_{J_\xi}=A_{K_i}\otimes A_{J_\xi\setminus K_i}$, and put
+\[
+\alpha_\xi=(\varphi\circ\iota_i)\otimes\tau_{J_\xi\setminus K_i},\qquad\beta_\xi=(\psi\circ\iota_i)\otimes\tau_{J_\xi\setminus K_i},
+\]
+which are states because $\iota_i$ is a unital $*$-homomorphism into $D$. For the other $\xi$ put $\alpha_\xi=\beta_\xi=\tau_{J_\xi}$. Let $k=((\alpha_\xi,\beta_\xi))_\xi\in\cK$. Each term of \eqref{eq:dj} is a product of $a_{jr,0}\in D$ and of $a_{jr,i}\in A_{J_{\gamma_i}}$ for distinct blocks, so by \eqref{eq:prodstate}
+\[
+\rho_k(d_j)=\sum_r\lambda_{jr}\,\varphi(a_{jr,0})\prod_{i=1}^m\varphi(\iota_i(a_{jr,i})),\qquad\varphi(d_j')=\sum_r\lambda_{jr}\,\varphi(u_{jr,m}),
+\]
+and Step~4 gives $|\rho_k(d_j)-\varphi(d_j')|\le\sum_r|\lambda_{jr}|\,m\kappa\le mL\kappa$. Likewise $|\sigma_k(d_j)-\psi(d_j')|\le mL\kappa$.
+
+\emph{Step 7: conclusion.} Using $\|b_j-d_j\|<\eta$, Step~6 and \eqref{eq:head},
+\begin{align*}
+|\rho_k(b_j)-\sigma_k(b_j)|&\le|\rho_k(b_j-d_j)|+|\rho_k(d_j)-\varphi(d_j')|+|\varphi(d_j')-\psi(d_j')|\\
+&\quad+|\psi(d_j')-\sigma_k(d_j)|+|\sigma_k(d_j-b_j)|<4\eta+2mL\kappa=\varepsilon .
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bfl}]
+For $b\in B$ and $n\ge1$ let $\cK(b,n)=\{k\in\cK:|\rho_k(b)-\sigma_k(b)|\le1/n\}$, a closed subset of $\cK$ by continuity of $k\mapsto\rho_k(b)-\sigma_k(b)$. Given finitely many pairs $(b_j,n_j)$, Lemma~\ref{lem:finite} with $\varepsilon=\min_j1/n_j$ gives a point in $\bigcap_j\cK(b_j,n_j)$. By compactness of $\cK$ there is $k\in\bigcap_{b\in B,\,n\ge1}\cK(b,n)$, that is, $\rho_k(b)=\sigma_k(b)$ for every $b\in B$.
+\end{proof}
+
+The compactness is taken in the fixed product $\cK$ of block state spaces, with the head states $\varphi,\psi$ held fixed. Hence the limit states keep the exact form $\varphi\otimes\bigotimes_\xi\alpha_\xi$ and $\psi\otimes\bigotimes_\xi\beta_\xi$; factoriality of the tail states is neither obtained nor needed. Agreement is obtained on all of $B$, not only on a countable subset.
+
+\section{Proof of the main theorem}\label{sec:proof}
+Throughout this section $B\subseteq A$ is a unital pair with $B$ nuclear and separating $P(A)$, $M_0$ is an admissible model, $\delta_0=M_0\cap\omega_1$, $D=A_{\delta_0}$ and $C=B\cap D$. Since $\delta_0$ is countable, $D$ is separable, and $1\in C$ because $1\in B\cap D$.
+
+\begin{theorem}[FSR, factorial separation at the cut]\label{thm:fsr}
+$C$ separates the factorial states of $D$. In particular $C$ separates $P(D)$.
+\end{theorem}
+\begin{proof}
+Let $\varphi,\psi$ be factorial states of $D$ with $\varphi|_C=\psi|_C$. Extend $M_0$ to a chain $(M_\alpha)$ by Lemma~\ref{lem:chain}. Theorem~\ref{thm:bfl} gives $k\in\cK$ with $\rho_k|_B=\sigma_k|_B$. The states $\rho_k$ and $\sigma_k$ are product states over the decomposition $A=D\otimes\bigotimes_\xi A_{J_\xi}$ into separable unital blocks, so they are outer-full by Theorem~\ref{thm:bop}. Corollary~\ref{cor:ofr}, applied to the unital pair $B\subseteq A$, gives $\rho_k=\sigma_k$. Restricting to $D$ gives $\varphi=\psi$. The last statement holds because pure states are factorial (Section~\ref{sec:prelim}).
+\end{proof}
+
+\begin{proposition}\label{prop:Cnuc}
+$C$ is separable and nuclear.
+\end{proposition}
+\begin{proof}
+$C\subseteq D$ and $D$ is separable. Let $F\subseteq B\cap M_0$ be finite and $\varepsilon>0$ rational. By Lemma~\ref{lem:em}(2), $F\in M_0$ and $\varepsilon\in M_0$. By Input~\ref{in:ce} there are $k\in\N$ and completely positive contractions $\phi:B\to M_k$, $\psi:M_k\to B$ with $\|\psi\phi(b)-b\|<\varepsilon$ for $b\in F$. This statement has the parameters $B$, $F$ and $\varepsilon$, which lie in $M_0$, and its meaning in $H(\Theta)$ is its true meaning (Section~\ref{sec:prelim}); so by Lemma~\ref{lem:em}(1) such $k,\phi,\psi$ exist in $M_0$. The matrix units $e_{st}$ of $M_k$ are definable from $k$, hence lie in $M_0$, so $\psi(e_{st})\in B\cap M_0\subseteq C$ by Lemma~\ref{lem:cut}(2). Since $C$ is a complex linear subspace, $\psi(M_k)\subseteq C$ (even though $M_0$ need not contain all complex scalars), and $\psi:M_k\to C$ is a completely positive contraction (positivity in $M_n(C)$ is positivity in $M_n(B)$). Also $\phi|_C:C\to M_k$ is a completely positive contraction. So the identity of $C$ is approximated through matrix algebras on finite subsets of $B\cap M_0$, which is dense in $C$ by Lemma~\ref{lem:cut}(5). For a finite $G\subseteq C$ choose a finite $F\subseteq B\cap M_0$ with every $g\in G$ within $\varepsilon$ of some $f\in F$; then $\|\psi\phi(g)-g\|\le\|\psi\phi(g-f)\|+\|\psi\phi(f)-f\|+\|f-g\|<3\varepsilon$. So $C$ has the completely positive approximation property and is nuclear by Input~\ref{in:ce}. This argument concerns this particular cut; it does not use any general claim that nuclearity passes to subalgebras.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (unital case)]
+Let $B\subseteq A$ be a nuclear C$^*$-subalgebra with $1_A\in B$ that separates $P(A)$, and suppose $B\neq A$. Choose $a\in A\setminus B$. By the downward L\"owenheim--Skolem theorem choose a countable $M_0\prec H(\Theta)$ with $A,B,\be,\Ev,a\in M_0$; it is admissible. Let $\delta_0$, $D$ and $C$ be as above.
+
+\emph{Step 1: the head is a proper separable nuclear unital subalgebra.} By Lemma~\ref{lem:cut}(2), $a\in A\cap M_0\subseteq D$, and $a\notin B\supseteq C$; so $C\subsetneq D$. The algebra $D$ is separable, $1_D=1_A\in C$, and $C$ is nuclear by Proposition~\ref{prop:Cnuc}.
+
+\emph{Step 2: a collision of pure states on the head.} Apply Proposition~\ref{prop:sep} to the separable unital algebra $D$ and its nuclear C$^*$-subalgebra $C\ni1_D$. Since $C\neq D$, there are pure states $\varphi\neq\psi$ of $D$ with $\varphi|_C=\psi|_C$. Pure states are factorial.
+
+\emph{Step 3: lifting and recovery.} Extend $M_0$ to a continuous chain $(M_\alpha)_{\alpha<\omega_1}$ by Lemma~\ref{lem:chain}. Theorem~\ref{thm:bfl}, applied to the factorial states $\varphi,\psi$ of $D$, gives $k\in\cK$ with $\rho_k|_B=\sigma_k|_B$, where $\rho_k=\varphi\otimes\bigotimes_\xi\alpha_\xi$ and $\sigma_k=\psi\otimes\bigotimes_\xi\beta_\xi$. These are product states over the decomposition of $A$ into the separable unital blocks $D$ and $A_{J_\xi}$ ($\xi<\omega_1$), so they are outer-full by Theorem~\ref{thm:bop}. Since $B$ is nuclear, contains $1_A$ and separates $P(A)$, Corollary~\ref{cor:ofr} gives $\rho_k=\sigma_k$.
+
+\emph{Step 4: contradiction.} Restricting $\rho_k=\sigma_k$ to $D$ gives $\varphi=\psi$, contrary to Step~2. Hence $B=A$.
+\end{proof}
+
+Steps~3 and 4 are the proof of Theorem~\ref{thm:fsr}, applied to pure states. Besides standard facts, the proof uses Inputs~\ref{in:ce}, \ref{in:arv} and \ref{in:bdl} only: Input~\ref{in:ce} in Construction~\ref{con:net} (for $B\subseteq A$ and for $C\subseteq D$) and in Proposition~\ref{prop:Cnuc}, Input~\ref{in:arv} in Construction~\ref{con:net}, and Input~\ref{in:bdl} in Proposition~\ref{prop:sep} and Theorem~\ref{thm:bop}. Proposition~\ref{prop:Cnuc} in fact verifies the completely positive approximation property of $C$ directly, and this is all that Construction~\ref{con:net} needs; so the converse direction of Input~\ref{in:ce} could be avoided as well.
+
+\begin{remark}[alternative endings]\label{rem:alt}
+Step~2 can be replaced by either of the following published theorems; Steps~3 and 4 are then replaced by Theorem~\ref{thm:fsr}.
+\begin{enumerate}
+\item \emph{Through Longo--Popa.} By Theorem~\ref{thm:fsr}, $C$ separates the factorial states of the separable algebra $D$, and $1_D\in C$. Input~\ref{in:lp} gives $C=D$, contradicting Step~1. This ending does not need Proposition~\ref{prop:Cnuc}.
+\item \emph{Through Bunce.} By Theorem~\ref{thm:fsr}, $C$ separates $P(D)$. By Proposition~\ref{prop:Cnuc}, $C$ is separable and nuclear, and $C\subseteq D$ is a unital pair. Input~\ref{in:bunce} gives $C=D$, the same contradiction.
+\end{enumerate}
+Both endings use the steps PEN, OFR, BOP, FTC, NFA and BFL in the same way as the main proof. They differ from it only in replacing Proposition~\ref{prop:sep} by an external theorem, and serve as cross-checks.
+\end{remark}
+
+\paragraph{Dropping the unit.}
+\begin{corollary}\label{cor:nonunital}
+Let $B\subseteq A$ be a nuclear C$^*$-subalgebra that separates $P(A)\cup\{0\}$. Then $B=A$.
+\end{corollary}
+\begin{proof}
+We show $1\in B$; then Theorem~\ref{thm:main} applies. Suppose $1\notin B$. Then $B'=B+\C1$ is a C$^*$-subalgebra of $A$ (the sum of a closed subspace and a finite-dimensional one is closed), and $B$ is a closed two-sided ideal of $B'$ of codimension one. Hence $\chi(b+t1)=t$ is a well defined unital $*$-homomorphism $B'\to\C$; this holds also if $B$ happens to have a unit of its own different from $1$. It is a state whose GNS representation is one-dimensional, hence a pure state of $B'$. By Remark~\ref{rem:pureext}, applied to the unital pair $B'\subseteq A$, $\chi$ has a pure extension $\omega\in P(A)$. Then $\omega|_B=\chi|_B=0$, so the distinct functionals $\omega$ and $0$ in $P(A)\cup\{0\}$ agree on $B$, contradicting separation. This step uses no nuclearity.
+\end{proof}
+
+\begin{remark}\label{rem:nonunital}
+One can also argue as follows. The algebra $B+\C1$ contains $1$ and separates $P(A)$. If it is nuclear, Theorem~\ref{thm:main} gives $B+\C1=A$. If moreover $1\notin B$, then $B$ is a closed two-sided ideal of codimension one in $A$, so $b+t1\mapsto t$ is a character of $A$. But $A$ has no character: it is simple and infinite-dimensional, and more directly a character would restrict to a character of a unital copy of $M_2$, which does not exist. Hence $B=A$. This route needs the nuclearity of $B+\C1$: the ideal $B$ is nuclear by hypothesis and the quotient $(B+\C1)/B$ is $0$ or $\C$, so nuclearity follows from the permanence of nuclearity under extensions (a standard fact that we do not prove here). The proof of Corollary~\ref{cor:nonunital} avoids this point.
+\end{remark}
+
+\section{Dependencies and limitations}\label{sec:limits}
+\paragraph{Published theorems used in the main proof, with the hypotheses under which they are applied.}
+\begin{enumerate}
+\item Choi--Effros \cite{ce} and Kirchberg \cite{kirchberg} (Input~\ref{in:ce}). Nuclear implies the completely positive approximation property, applied to the unital nuclear algebra $B$ in Construction~\ref{con:net}, to $B$ again inside $M_0$ in Proposition~\ref{prop:Cnuc}, and to $C$ in Proposition~\ref{prop:sep}; we use a net of completely positive contractions and no separability. The converse direction (approximation property implies nuclear) is used for $C$ in Proposition~\ref{prop:Cnuc}; as noted after the proof of Theorem~\ref{thm:main}, it could be avoided.
+\item Arveson \cite[Theorem~1.2.3]{arveson} (Input~\ref{in:arv}). Extension of completely positive maps from the operator systems $B\subseteq A$ and $C\subseteq D$ into $M_k=\BH(\C^k)$. No separability is involved.
+\item Choquet's theorem in the metrizable case \cite{phelps}, in the form of Bishop--de Leeuw \cite[Theorem~4.2]{bdl} (Input~\ref{in:bdl}). Applied only to state spaces of \emph{separable} algebras: the blocks in Theorem~\ref{thm:bop}, and the separable algebra in Proposition~\ref{prop:sep}, which the main proof applies to the head $D$. No nonmetrizable Choquet theorem is used; the passage to the nonmetrizable product is Theorem~\ref{thm:bop}.
+\item Standard facts: GNS construction, bicommutant and Kaplansky density theorems, Krein--Milman, Banach--Alaoglu, Tychonoff, Hahn--Banach, the decomposition of bounded functionals into four states, weak closedness of norm closed convex sets, the classical Stone--Weierstrass theorem, Riesz--Markov, Fubini and Radon--Nikodym for finite measures, product measures on countable products, injectivity of the minimal tensor product, and basic facts on elementary submodels, including the downward L\"owenheim--Skolem theorem \cite{farah}.
+\end{enumerate}
+
+\paragraph{Published theorems used only in the alternative endings (Remark~\ref{rem:alt}).}
+\begin{enumerate}
+\item Longo \cite{longo} and Popa \cite{popa} (Input~\ref{in:lp}). Applied to the separable unital algebra $D=A_{\delta_0}$ and its unital subalgebra $C$. No nonseparable version is used. \emph{We have not read the original articles in full}; the formulation is taken from the literature that cites them \cite{mihci,zhang}. A reader checking the alternative ending should confirm that the separable theorem is proved there in this form.
+\item Bunce \cite[Corollary~4]{bunce} (Input~\ref{in:bunce}). Applied to the unital pair $C\subseteq D$ with $C$ separable and nuclear and $D$ separable. We checked its formulation against the first page of the printed article (page 559, abstract and introduction), which states the corollary for nuclear separable $B$ and credits the first proof to Sakai \cite{sakai}; we did not read the article in full.
+\end{enumerate}
+Powers \cite{powers} is cited for context only; Lemma~\ref{lem:ftc} is proved directly. Not used anywhere: Zhang's preprint \cite{zhang}, the withdrawn preprints \cite{ansari,teleman}, any nonseparable factorial Stone--Weierstrass theorem, any central or direct integral decomposition, and dominated convergence for nets.
+
+\paragraph{Where the hypotheses enter.} In the unital argument, nuclearity of $B$ is used to build the net $(L_i)$ in Construction~\ref{con:net} for $B\subseteq A$, and, through Proposition~\ref{prop:Cnuc}, to make the head $C$ nuclear, so that Proposition~\ref{prop:sep} applies to $C\subseteq D$. Pure-state separation of $P(A)$ by $B$ is used only through Proposition~\ref{prop:ue} in Theorem~\ref{thm:ofr}, applied to $B\subseteq A$. The non-unital Corollary~\ref{cor:nonunital} uses separation from zero directly and no nuclearity beyond Theorem~\ref{thm:main}. The tensor structure of $A$ is used in FTC, in the rational approximations and coordinate substitutions of BFL, and in the block decomposition to which BOP is applied. The index set $\omega_1$ is used to obtain a continuous elementary chain whose cuts $\delta_\alpha$ are ordinals and whose blocks $J_\alpha$ are countable. We have not examined whether the method extends to $\bigotimes_\kappa M_2$ for $\kappa>\aleph_1$, to other nonseparable algebras, or to non-nuclear $B$.
+
+\paragraph{How the proof was checked.} The proof was developed by OpenAI ChatGPT (GPT-6.2, thinking mode) over several research rounds. Anthropic Claude audited each round and asked targeted questions; these located and closed the points treated in Remark~\ref{rem:pen}, Step~2 of Theorem~\ref{thm:ofr}, Step~2 of Theorem~\ref{thm:pen} and Steps~5--6 of Theorem~\ref{thm:bop}. An independent Claude referee agent, instructed to look for gaps, checked the final chain and found none. In writing the manuscript every proof was checked again and several steps that the transcripts left implicit were supplied (among them the construction of $T_E$, the treatment of $\{k=0\}$ in PEN, the support facts for non-metrizable Radon measures, the rectangle formula \eqref{eq:rect}, the elementarity facts of Lemma~\ref{lem:cut}, and the proof of Corollary~\ref{cor:nonunital}).
+
+The manuscript of 15 December 2026 was then read by two independent AI referees: an Anthropic Claude referee agent and OpenAI GPT-6.3 Astra in Codex. Each wrote a report without seeing the other. Neither found a fatal error or a serious gap; both concluded that the main theorem is proved after minor fixes. Both identified the same most serious issue, that the tolerance reflected in Lemma~\ref{lem:finite} must be rational so that it lies in $M_0$ (now Step~0 there). Their other findings concerned missing justifications (the existence of state extensions in Remark~\ref{rem:pureext}, the choice of $\Theta$ and the absoluteness of the reflected statements, the identification of $A$ with tensor products over partitions, the case $m=0$ in Lemma~\ref{lem:finite}), notation, the scope of some statements (the selfadjoint part in PEN, the title) and the attribution of earlier results. Both referees also observed that the separable case of PEN and OFR closes the argument internally; this is now the main ending (Section~\ref{sec:proof}), and the Longo--Popa and Bunce endings are kept as alternatives. All of their findings that we judged correct have been applied in this version. \textbf{The proof has still been checked only by AI systems. It has not been checked by a human expert and has not been refereed by a human.}
+
+\paragraph{Residual risk.} The most load-bearing new step is PEN (Theorem~\ref{thm:pen}) together with OFR (Theorem~\ref{thm:ofr}). They now carry the whole argument, including its last step: Proposition~\ref{prop:sep} reproves the classical separable nuclear theorem with them, which is a consistency check but not a verification. The set-theoretic steps NFA and BFL are, to our knowledge, new as well and should be checked by a reader familiar with elementary submodels. The main proof no longer depends on the theorems of Longo and Popa or of Bunce, whose original articles we have not read in full. We ask readers to report any error.
+
+\paragraph{Relation to earlier work.} The earlier preprint \cite{mihci} showed (Proposition~8.1 there) that the Lindel\"of hypothesis of its Corollary~4.2 fails for $A=\bigotimes_{\omega_1}M_2$, and listed the existence of a proper separating subalgebra of this $A$ as open. Theorem~\ref{thm:main} answers that question for nuclear $B$; we give a proof, checked so far only by AI systems. The general case of that question, and problem 463 itself, remain open.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ansari} S.~I. Ansari. arXiv:1212.6192 (2012). Withdrawn by the author on 23 August 2013. \url{https://arxiv.org/abs/1212.6192}.
+\bibitem{arveson} W.~B. Arveson. Subalgebras of C$^*$-algebras. \emph{Acta Math.} \textbf{123} (1969), 141--224. \href{https://doi.org/10.1007/BF02392388}{doi:10.1007/BF02392388}.
+\bibitem{bdl} E.~Bishop and K.~de Leeuw. The representations of linear functionals by measures on sets of extreme points. \emph{Ann. Inst. Fourier (Grenoble)} \textbf{9} (1959), 305--331. \href{https://doi.org/10.5802/aif.95}{doi:10.5802/aif.95}.
+\bibitem{bunce} J.~W. Bunce. Approximating maps and a Stone--Weierstrass theorem for C$^*$-algebras. \emph{Proc. Amer. Math. Soc.} \textbf{79} (1980), no.~4, 559--563. \href{https://doi.org/10.1090/S0002-9939-1980-0572301-5}{doi:10.1090/S0002-9939-1980-0572301-5}.
+\bibitem{ce} M.-D. Choi and E.~G. Effros. Nuclear C$^*$-algebras and the approximation property. \emph{Amer. J. Math.} \textbf{100} (1978), no.~1, 61--79. \href{https://doi.org/10.2307/2373876}{doi:10.2307/2373876}.
+\bibitem{dixmier} J.~Dixmier. \emph{C$^*$-algebras}. North-Holland, Amsterdam, 1977.
+\bibitem{elliott} G.~A. Elliott. Another weak Stone--Weierstrass theorem for C$^*$-algebras. \emph{Canad. Math. Bull.} \textbf{15} (1972), no.~3, 355--357. \href{https://doi.org/10.4153/CMB-1972-064-x}{doi:10.4153/CMB-1972-064-x}.
+\bibitem{farah} I.~Farah. \emph{Combinatorial Set Theory of C$^*$-algebras}. Springer Monographs in Mathematics, Springer, Cham, 2019. \href{https://doi.org/10.1007/978-3-030-27093-3}{doi:10.1007/978-3-030-27093-3}.
+\bibitem{glimm} J.~Glimm. A Stone--Weierstrass theorem for C$^*$-algebras. \emph{Ann. of Math. (2)} \textbf{72} (1960), no.~2, 216--244. \href{https://doi.org/10.2307/1970133}{doi:10.2307/1970133}.
+\bibitem{kap} I.~Kaplansky. The structure of certain operator algebras. \emph{Trans. Amer. Math. Soc.} \textbf{70} (1951), no.~2, 219--255. \href{https://doi.org/10.1090/S0002-9947-1951-0042066-0}{doi:10.1090/S0002-9947-1951-0042066-0}.
+\bibitem{kirchberg} E.~Kirchberg. C$^*$-nuclearity implies CPAP. \emph{Math. Nachr.} \textbf{76} (1977), 203--212. \href{https://doi.org/10.1002/mana.19770760115}{doi:10.1002/mana.19770760115}.
+\bibitem{longo} R.~Longo. Solution of the factorial Stone--Weierstrass conjecture. An application of the theory of standard split W$^*$-inclusions. \emph{Invent. Math.} \textbf{76} (1984), no.~1, 145--155. \href{https://doi.org/10.1007/BF01388497}{doi:10.1007/BF01388497}.
+\bibitem{mihci} F.~M{\i}hc{\i}. Partial results on Kaplansky's noncommutative Stone--Weierstrass problem for nonseparable C$^*$-algebras. Preprint, 13 December 2026. \url{https://github.com/firatmihci/stone-weierstrass-nonseparable}.
+\bibitem{pedersen} G.~K. Pedersen. \emph{C$^*$-algebras and their automorphism groups}. Academic Press, London, 1979.
+\bibitem{phelps} R.~R. Phelps. \emph{Lectures on Choquet's Theorem}. Second edition, Lecture Notes in Mathematics 1757, Springer, Berlin, 2001. \href{https://doi.org/10.1007/b76887}{doi:10.1007/b76887}.
+\bibitem{popa} S.~Popa. Semiregular maximal abelian $*$-subalgebras and the solution to the factor state Stone--Weierstrass problem. \emph{Invent. Math.} \textbf{76} (1984), no.~1, 157--161. \href{https://doi.org/10.1007/BF01388498}{doi:10.1007/BF01388498}.
+\bibitem{powers} R.~T. Powers. Representations of uniformly hyperfinite algebras and their associated von Neumann rings. \emph{Ann. of Math. (2)} \textbf{86} (1967), no.~1, 138--171. \href{https://doi.org/10.2307/1970364}{doi:10.2307/1970364}.
+\bibitem{pa} ProofAtlas. \href{https://www.proofatlas.ai/open-problems/}{Stone--Weierstrass Problem for C$^*$-Algebras (Pure States and Zero)}. Open problems, 5 December 2026 edition, rank 463 (ranks change between editions).
+\bibitem{sakai} S.~Sakai. On the Stone--Weierstrass theorem of C$^*$-algebras. \emph{T\^ohoku Math. J. (2)} \textbf{22} (1970), no.~2, 191--199. \href{https://doi.org/10.2748/tmj/1178242812}{doi:10.2748/tmj/1178242812}.
+\bibitem{takesaki} M.~Takesaki. \emph{Theory of Operator Algebras I}. Springer, New York, 1979.
+\bibitem{teleman} S.~Teleman. On the Stone--Weierstrass theorem. arXiv:1111.2980 (2011). Withdrawn on 21 March 2013. \url{https://arxiv.org/abs/1111.2980}.
+\bibitem{zhang} T.~Zhang. On the Stone--Weierstrass problem. Preprint, hexagon:2611.01252v1, 28 November 2026. \url{https://hexagonmath.org/2611.01252v1}.
+\end{thebibliography}
+\end{document}
