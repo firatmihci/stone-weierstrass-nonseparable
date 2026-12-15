@@ -23,6 +23,10 @@ Kaplansky asked in 1951 whether a C*-subalgebra B of a C*-algebra A that separat
 
 **Status.** OpenAI ChatGPT (GPT-6.2, thinking mode) developed the proof. Anthropic Claude audited each round and wrote the manuscript. Two independent AI referees, an Anthropic Claude referee agent and OpenAI GPT-6.3 Astra in Codex, then read the manuscript; neither found a fatal error or a serious gap, and their findings have been applied. **The proof has been checked only by AI systems. No human expert has checked it, and it has not been refereed by a human.** The most load-bearing new step is the norming lemma (PEN) together with Theorem OFR. Please report errors. No claim of priority is made.
 
+## Lean verification (15 December 2026)
+
+The [Lean 4 project](lean/README.md) verifies a **conditional** proof of B = A for the nuclear paper. Lean checks PEN, OFR, Proposition 5.4, the BOP measure argument, FTC, NFA, BFL, FSR and the final assembly. The proof assumes CPAP (Choi–Effros and Kirchberg), Arveson's extension theorem, metrizable Choquet representation (Bishop–de Leeuw) and standard structural facts. The concrete tensor product of ℵ1 copies of M2, its elementary cuts and its GNS data remain to be constructed in Lean. All 91 `#print axioms` checks report only `propext`, `Classical.choice` and `Quot.sound`, and the project contains no `sorry` or `axiom` declarations. This verification does not replace human refereeing.
+
 ## Main results in plain words
 
 Write [Z] for "conditional on Zhang, Proposition 4.2" and [Z40] for "conditional on Zhang, (39) and (40)".
@@ -80,6 +84,7 @@ Fırat Mıhcı directed the project and requested the checks and the priority re
 | --- | --- |
 | [main.tex](main.tex) | The paper |
 | [nuclear/main.tex](nuclear/main.tex), [nuclear/main.pdf](nuclear/main.pdf) | New paper (15 December 2026): nuclear subalgebras of the tensor product of ℵ1 copies of M2 |
+| [lean/](lean/) | Conditional Lean 4 verification of the nuclear case, assumptions, audit and reproduction instructions |
 | [notes/reflection.md](notes/reflection.md) | First note (OpenAI Codex): the conditional reflection criterion |
 | [notes/nonseparable.md](notes/nonseparable.md) | Round one: Theorem A, Corollary A1, Lemma A2, Lemma Q, Proposition C, Theorem B, check of Bunce and Chu |
 | [notes/nonseparable2.md](notes/nonseparable2.md) | Round two: Theorem L, Corollaries L1 and L3, Theorem T, Proposition X, Propositions R and G, Lemma S |
