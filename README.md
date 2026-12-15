@@ -5,7 +5,19 @@
 
 [Read the paper (PDF)](Mihci-Stone-Weierstrass-Nonseparable.pdf) · [LaTeX source](main.tex) · [Working notes](notes/)
 
-Kaplansky asked in 1951 whether a C*-subalgebra B of a C*-algebra A that separates the pure states of A and zero must equal A. This is problem 463 of the [ProofAtlas list](https://www.proofatlas.ai/open-problems/) (5 December 2026 edition). T. Zhang's unrefereed preprint [hexagon:2611.01252v1](https://hexagonmath.org/2611.01252v1) answers it when B or the quotient A/B is separable. **This repository contains partial results only. The problem remains open, and nothing here settles it in either direction.** Most results are conditional on Zhang's separable theorem (his Proposition 4.2), and each is marked as such in the paper. This is a research preprint for review. No claim of priority or peer acceptance is made.
+Kaplansky asked in 1951 whether a C*-subalgebra B of a C*-algebra A that separates the pure states of A and zero must equal A. This is problem 463 of the [ProofAtlas list](https://www.proofatlas.ai/open-problems/) (5 December 2026 edition). T. Zhang's unrefereed preprint [hexagon:2611.01252v1](https://hexagonmath.org/2611.01252v1) answers it when B or the quotient A/B is separable. **The general problem remains open.** The new paper in [nuclear/](nuclear/) gives a proof of one special case, checked so far only by AI systems (see the next section); the rest of this repository contains partial results only. Most results are conditional on Zhang's separable theorem (his Proposition 4.2), and each is marked as such in the paper. This is a research preprint for review. No claim of priority or peer acceptance is made.
+
+## New (15 December 2026): nuclear subalgebras of the tensor product of ℵ1 copies of the 2 × 2 matrices
+
+[Read the paper (PDF)](nuclear/main.pdf) · [LaTeX source](nuclear/main.tex)
+
+**Result.** Let A be the C\*-tensor product of ℵ1 copies of M2. If B ⊆ A is a nuclear C\*-subalgebra that separates the pure states of A and zero, then B = A. We give a proof, checked so far only by AI systems. It answers, for nuclear B only, the test case that the paper above left open (its Proposition 8.1 shows that the Lindelöf hypothesis of its Corollary 4.2 fails for this A).
+
+**What it is not.** This is a special case. It says nothing about non-nuclear B, about tensor products of more than ℵ1 copies, or about other nonseparable algebras. **Problem 463 (Kaplansky's question, rank 463 in the 5 December 2026 edition of the ProofAtlas list) remains open.**
+
+**How the proof goes.** (i) A net version of Bunce's argument: if a state is an integral of continuous states such that every compact set of positive measure contains a pure one, then one fixed completely positive approximation net of B converges ultraweakly to the identity in its GNS representation. Products of states over countable tensor blocks have this property, and for a separable algebra every state has it, which reproves the separable nuclear case. (ii) A reflection argument along a continuous chain of countable elementary submodels cuts out a separable head D of A. The part C of B inside D is separable and nuclear, so if C ≠ D the separable case gives two distinct pure states of D that agree on C. The reflection argument lifts them to two block-product states that agree on B, and (i) shows these are equal, a contradiction. Besides standard facts, the main proof uses only the theorems of Choi–Effros and Kirchberg, Arveson, and Bishop–de Leeuw (Choquet's theorem in the metrizable case). The separable theorem of Longo and Popa (1984) and Bunce's Corollary 4 (1980) give alternative endings and are not needed. Zhang's preprint is not used.
+
+**Status.** OpenAI ChatGPT (GPT-6.2, thinking mode) developed the proof. Anthropic Claude audited each round and wrote the manuscript. Two independent AI referees, an Anthropic Claude referee agent and OpenAI GPT-6.3 Astra in Codex, then read the manuscript; neither found a fatal error or a serious gap, and their findings have been applied. **The proof has been checked only by AI systems. No human expert has checked it, and it has not been refereed by a human.** The most load-bearing new step is the norming lemma (PEN) together with Theorem OFR. Please report errors. No claim of priority is made.
 
 ## Main results in plain words
 
@@ -35,7 +47,7 @@ Section 8 of the paper lists what a counterexample must satisfy and states the o
 
 ## Status and priority
 
-As of 13 December 2026 nobody, as far as our searches found, claims a proof or a counterexample for the full problem. We searched the web, arXiv, the Hexagon record of Zhang's preprint, the contents of the OpenAI mathematics repository and W. Li's ProofAtlas notes. Zhang's separable result is the main input of this work. Two older claims were withdrawn by their authors: S. I. Ansari, arXiv:1212.6192 (withdrawn 23 August 2013), and A. Teleman, arXiv:1111.2980 (factorial version, withdrawn 21 March 2013). [W. Li's notes on problem 463](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/main/problems/463) give prime quotient reductions and the single representation test used in Section 7, and describe the question as open. Several of our statements are elementary consequences of Zhang's theorem or of standard facts and may be folklore. We did not find them stated in Zhang's preprint or in Li's notes.
+As of 13 December 2026 nobody, as far as our searches found, claims a proof or a counterexample for the full problem. We searched the web, arXiv, the Hexagon record of Zhang's preprint, the contents of the OpenAI mathematics repository and W. Li's ProofAtlas notes. Zhang's separable result is the main input of this work. Two older claims were withdrawn by their authors: S. I. Ansari, arXiv:1212.6192 (withdrawn 23 August 2013), and S. Teleman, arXiv:1111.2980 (factorial version, withdrawn 21 March 2013). [W. Li's notes on problem 463](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/main/problems/463) give prime quotient reductions and the single representation test used in Section 7, and describe the question as open. Several of our statements are elementary consequences of Zhang's theorem or of standard facts and may be folklore. We did not find them stated in Zhang's preprint or in Li's notes.
 
 ## Map from the paper to the working notes
 
@@ -63,6 +75,7 @@ Fırat Mıhcı directed the project and requested the checks and the priority re
 | File | Content |
 | --- | --- |
 | [main.tex](main.tex) | The paper |
+| [nuclear/main.tex](nuclear/main.tex), [nuclear/main.pdf](nuclear/main.pdf) | New paper (15 December 2026): nuclear subalgebras of the tensor product of ℵ1 copies of M2 |
 | [notes/reflection.md](notes/reflection.md) | First note (OpenAI Codex): the conditional reflection criterion |
 | [notes/nonseparable.md](notes/nonseparable.md) | Round one: Theorem A, Corollary A1, Lemma A2, Lemma Q, Proposition C, Theorem B, check of Bunce and Chu |
 | [notes/nonseparable2.md](notes/nonseparable2.md) | Round two: Theorem L, Corollaries L1 and L3, Theorem T, Proposition X, Propositions R and G, Lemma S |
