@@ -1,9 +1,13 @@
-# Partial results on Kaplansky's noncommutative Stone–Weierstrass problem for nonseparable C*-algebras
+# Kaplansky's noncommutative Stone–Weierstrass problem for nonseparable C*-algebras
+
+**New, 15 December 2026:** a proof that every nuclear C\*-subalgebra of the tensor product of ℵ1 copies of M2 that separates pure states and zero is the whole algebra. [Read the new paper (PDF)](nuclear/main.pdf) · [LaTeX](nuclear/main.tex). This is a special case, checked so far only by AI systems; the general problem remains open. Details in the next section.
+
+Earlier in this repository: *Partial results on Kaplansky's noncommutative Stone–Weierstrass problem for nonseparable C\*-algebras* (13 December 2026).
 
 **Fırat Mıhcı** · Independent Researcher  
-**AI contributors** · OpenAI Codex (first conditional criterion) · Anthropic Claude (remaining arguments, source checks, manuscript)
+**AI contributors** · OpenAI ChatGPT, GPT-6.2 (proof of the nuclear case) · OpenAI Codex (first conditional criterion) · Anthropic Claude (audits, remaining arguments, source checks, manuscripts) · OpenAI GPT-6.3 Astra (independent referee of the nuclear paper)
 
-[Read the paper (PDF)](Mihci-Stone-Weierstrass-Nonseparable.pdf) · [LaTeX source](main.tex) · [Working notes](notes/)
+[Read the partial-results paper (PDF)](Mihci-Stone-Weierstrass-Nonseparable.pdf) · [LaTeX source](main.tex) · [Working notes](notes/)
 
 Kaplansky asked in 1951 whether a C*-subalgebra B of a C*-algebra A that separates the pure states of A and zero must equal A. This is problem 463 of the [ProofAtlas list](https://www.proofatlas.ai/open-problems/) (5 December 2026 edition). T. Zhang's unrefereed preprint [hexagon:2611.01252v1](https://hexagonmath.org/2611.01252v1) answers it when B or the quotient A/B is separable. **The general problem remains open.** The new paper in [nuclear/](nuclear/) gives a proof of one special case, checked so far only by AI systems (see the next section); the rest of this repository contains partial results only. Most results are conditional on Zhang's separable theorem (his Proposition 4.2), and each is marked as such in the paper. This is a research preprint for review. No claim of priority or peer acceptance is made.
 
