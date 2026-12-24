@@ -1,10 +1,12 @@
 # Kaplansky's noncommutative Stone–Weierstrass problem for nonseparable C*-algebras
 
+> **Update, 25 December 2026.** The general problem now has a claimed negative answer: M. Kennedy's preprint [hexagon:2612.06411](https://hexagonmath.org/abs/2612.06411) (23 December 2026, unrefereed) gives a counterexample of density continuum. Sentences below that call the general problem open were written before it. Newer results, with a Lean 4 proof of one theorem, are in [stone-weierstrass-density](https://github.com/firatmihci/stone-weierstrass-density). The special cases in this repository are not affected.
+
 **New, 15 December 2026:** a proof that every nuclear C\*-subalgebra of the tensor product of ℵ1 copies of M2 that separates pure states and zero is the whole algebra. [Read the new paper (PDF)](nuclear/main.pdf) · [LaTeX](nuclear/main.tex). This is a special case, checked so far only by AI systems; the general problem remains open. Details in the next section.
 
 Earlier in this repository: *Partial results on Kaplansky's noncommutative Stone–Weierstrass problem for nonseparable C\*-algebras* (13 December 2026).
 
-**Fırat Mıhcı** · Independent Researcher  
+**Fırat Mıhcı** · Mihci AI Studios LLC  
 **AI contributors** · OpenAI ChatGPT, GPT-6.2 (proof of the nuclear case) · OpenAI Codex (first conditional criterion) · Anthropic Claude (audits, remaining arguments, source checks, manuscripts) · OpenAI GPT-6.3 Astra (independent referee of the nuclear paper)
 
 [Read the partial-results paper (PDF)](Mihci-Stone-Weierstrass-Nonseparable.pdf) · [LaTeX source](main.tex) · [Working notes](notes/)
@@ -22,10 +24,6 @@ Kaplansky asked in 1951 whether a C*-subalgebra B of a C*-algebra A that separat
 **How the proof goes.** (i) A net version of Bunce's argument: if a state is an integral of continuous states such that every compact set of positive measure contains a pure one, then one fixed completely positive approximation net of B converges ultraweakly to the identity in its GNS representation. Products of states over countable tensor blocks have this property, and for a separable algebra every state has it, which reproves the separable nuclear case. (ii) A reflection argument along a continuous chain of countable elementary submodels cuts out a separable head D of A. The part C of B inside D is separable and nuclear, so if C ≠ D the separable case gives two distinct pure states of D that agree on C. The reflection argument lifts them to two block-product states that agree on B, and (i) shows these are equal, a contradiction. Besides standard facts, the main proof uses only the theorems of Choi–Effros and Kirchberg, Arveson, and Bishop–de Leeuw (Choquet's theorem in the metrizable case). The separable theorem of Longo and Popa (1984) and Bunce's Corollary 4 (1980) give alternative endings and are not needed. Zhang's preprint is not used.
 
 **Status.** OpenAI ChatGPT (GPT-6.2, thinking mode) developed the proof. Anthropic Claude audited each round and wrote the manuscript. Two independent AI referees, an Anthropic Claude referee agent and OpenAI GPT-6.3 Astra in Codex, then read the manuscript; neither found a fatal error or a serious gap, and their findings have been applied. **The proof has been checked only by AI systems. No human expert has checked it, and it has not been refereed by a human.** The most load-bearing new step is the norming lemma (PEN) together with Theorem OFR. Please report errors. No claim of priority is made.
-
-## Lean verification (15 December 2026)
-
-The [Lean 4 project](lean/README.md) verifies a **conditional** proof of B = A for the nuclear paper. Lean checks PEN, OFR, Proposition 5.4, the BOP measure argument, FTC, NFA, BFL, FSR and the final assembly. The proof assumes CPAP (Choi–Effros and Kirchberg), Arveson's extension theorem, metrizable Choquet representation (Bishop–de Leeuw) and standard structural facts. The concrete tensor product of ℵ1 copies of M2, its elementary cuts and its GNS data remain to be constructed in Lean. All 91 `#print axioms` checks report only `propext`, `Classical.choice` and `Quot.sound`, and the project contains no `sorry` or `axiom` declarations. This verification does not replace human refereeing.
 
 ## Main results in plain words
 
@@ -84,7 +82,6 @@ Fırat Mıhcı directed the project and requested the checks and the priority re
 | --- | --- |
 | [main.tex](main.tex) | The paper |
 | [nuclear/main.tex](nuclear/main.tex), [nuclear/main.pdf](nuclear/main.pdf) | New paper (15 December 2026): nuclear subalgebras of the tensor product of ℵ1 copies of M2 |
-| [lean/](lean/) | Conditional Lean 4 verification of the nuclear case, assumptions, audit and reproduction instructions |
 | [notes/reflection.md](notes/reflection.md) | First note (OpenAI Codex): the conditional reflection criterion |
 | [notes/nonseparable.md](notes/nonseparable.md) | Round one: Theorem A, Corollary A1, Lemma A2, Lemma Q, Proposition C, Theorem B, check of Bunce and Chu |
 | [notes/nonseparable2.md](notes/nonseparable2.md) | Round two: Theorem L, Corollaries L1 and L3, Theorem T, Proposition X, Propositions R and G, Lemma S |
